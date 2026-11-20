@@ -1,0 +1,5 @@
+{
+  "independently_loaded_checkpoint": true,
+  "hard_reconstruction_roundtrips": 256,
+  "complete_file_rate_includes_headers": true
+}

@@ -1,0 +1,112 @@
+{
+  "metrics": [
+    {
+      "method": "DNN",
+      "images": 256,
+      "actual_bpp": 1.4280166625976562,
+      "latent_bpp": 1.115936279296875,
+      "mean_psnr": 32.255991569308435,
+      "mean_ssim": 0.9241595230996609,
+      "estimated_bpp": 1.9095902838744223
+    },
+    {
+      "method": "JPEG Q1",
+      "images": 256,
+      "actual_bpp": 1.509552001953125,
+      "latent_bpp": null,
+      "mean_psnr": 20.780802943742422,
+      "mean_ssim": 0.5633317331084982,
+      "estimated_bpp": null
+    },
+    {
+      "method": "JPEG Q5",
+      "images": 256,
+      "actual_bpp": 1.6082916259765625,
+      "latent_bpp": null,
+      "mean_psnr": 23.935019235866577,
+      "mean_ssim": 0.6928376883734018,
+      "estimated_bpp": null
+    },
+    {
+      "method": "JPEG Q10",
+      "images": 256,
+      "actual_bpp": 1.7815628051757812,
+      "latent_bpp": null,
+      "mean_psnr": 26.528734399406233,
+      "mean_ssim": 0.7790014983620495,
+      "estimated_bpp": null
+    },
+    {
+      "method": "JPEG Q15",
+      "images": 256,
+      "actual_bpp": 1.939117431640625,
+      "latent_bpp": null,
+      "mean_psnr": 28.07245626227953,
+      "mean_ssim": 0.8202266437001526,
+      "estimated_bpp": null
+    },
+    {
+      "method": "JPEG Q20",
+      "images": 256,
+      "actual_bpp": 2.0810699462890625,
+      "latent_bpp": null,
+      "mean_psnr": 29.194271413528462,
+      "mean_ssim": 0.8457439763005823,
+      "estimated_bpp": null
+    },
+    {
+      "method": "JPEG Q25",
+      "images": 256,
+      "actual_bpp": 2.2156753540039062,
+      "latent_bpp": null,
+      "mean_psnr": 30.001065290445773,
+      "mean_ssim": 0.8631201251409948,
+      "estimated_bpp": null
+    },
+    {
+      "method": "JPEG Q30",
+      "images": 256,
+      "actual_bpp": 2.3389511108398438,
+      "latent_bpp": null,
+      "mean_psnr": 30.549644397627794,
+      "mean_ssim": 0.8756922567263246,
+      "estimated_bpp": null
+    },
+    {
+      "method": "JPEG Q50",
+      "images": 256,
+      "actual_bpp": 2.7540512084960938,
+      "latent_bpp": null,
+      "mean_psnr": 32.18373611775248,
+      "mean_ssim": 0.9056128193624318,
+      "estimated_bpp": null
+    },
+    {
+      "method": "JPEG Q70",
+      "images": 256,
+      "actual_bpp": 3.2935791015625,
+      "latent_bpp": null,
+      "mean_psnr": 33.842084880089246,
+      "mean_ssim": 0.9279998824931681,
+      "estimated_bpp": null
+    },
+    {
+      "method": "JPEG Q90",
+      "images": 256,
+      "actual_bpp": 5.097755432128906,
+      "latent_bpp": null,
+      "mean_psnr": 37.226000554627674,
+      "mean_ssim": 0.9611803509760648,
+      "estimated_bpp": null
+    }
+  ],
+  "used_codewords": 166,
+  "dnn_coding_modes": {
+    "zlib": 7,
+    "arithmetic-left": 83,
+    "arithmetic-up": 166
+  },
+  "codebook_size": 256,
+  "jpeg_subsampling": 0,
+  "rate_definition": "Both methods: complete file bytes including headers; DNN latent payload reported separately; shared model excluded"
+}

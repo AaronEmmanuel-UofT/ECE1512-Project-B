@@ -1,0 +1,16 @@
+{
+  "restoration_checks": "passed",
+  "notebook_exercises": "passed",
+  "soft_quantization_gradcheck": "passed",
+  "independent_ssim_reference": "passed",
+  "arithmetic_index_roundtrips": "passed",
+  "mismatched_decoder_rejected": true,
+  "fair_complete_file_bpp": "passed",
+  "compression_runs": 6,
+  "decoded_test_stream_checks": 1536,
+  "independently_loaded_decoder_checks": 6,
+  "identical_jpeg_comparison_inputs": true,
+  "restoration_test_images": 1653,
+  "compression_test_images": 256,
+  "scope": "Supplied teaching model, not full published RDVQ"
+}

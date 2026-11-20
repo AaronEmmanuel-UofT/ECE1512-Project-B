@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+data_1um_bicubic/
+.ipynb_checkpoints/
+runs/user_runs/
+.DS_Store

@@ -1,0 +1,27 @@
+# Reproducibility checklist
+
+- [x] Dataset source URL and exact downloaded archive SHA256 recorded in `dataset_source.json`.
+- [x] Source-group split rule, seed 1512, and all 15,768 patch paths recorded in `dataset_split_manifest.json`.
+- [x] Original image bytes retained; duplicate image bytes checked during preparation.
+- [x] Train/validation/test source-name groups are disjoint.
+- [x] Restoration full run: all 12,335 training patches, all 1,780 validation patches; deterministic center crops for evaluation; random training crops and horizontal/vertical flips.
+- [x] Restoration training Q = 10,20,30; evaluation Q = 10,15,20,25,30; qualities 15 and 25 unseen in training.
+- [x] Restoration full-run crop size 128, width 32, depth 5, batch 16, 10 epochs, AdamW learning rate 0.0002, weight decay 0.0001, cosine schedule, seed 42.
+- [x] Restoration checkpoint selected by validation PSNR; final evaluation uses all 1,653 test patches.
+- [x] Compression grid fixed before test access: K = 64/128/256 at lambda 0.0001; lambda = 0/0.0001/0.001/0.01 at K = 256.
+- [x] Compression sample budget: 1,024 train / 128 validation / 256 test; exact paths recorded in `runs/compression_study/protocol.json`.
+- [x] Compression input crop 64, batch 32, width 64, latent dimension 16, one downsampling level, straight-through reconstruction, seed 1512.
+- [x] Shared eight-epoch continuous warmup; CPU k-means initialized from training-only latent samples; fixed shared temperature schedule; augmentation RNG reset after each codebook initialization.
+- [x] Each compression run uses 40 epochs, Adam learning rate 0.0002, gradient clipping at norm 1; hard validation MSE + lambda times estimated rate selects checkpoints.
+- [x] Entropy tables use training crops only; crop/augmentation RNG reset per configuration.
+- [x] PSNR is per-image RGB and averaged; SSIM Gaussian window 11, sigma 1.5, population moments, reflection padding, full-map average. Independent reference checks pass.
+- [x] JPEG encoder settings: Pillow RGB, subsampling 0, optimize False. Complete file bytes are measured directly.
+- [x] DNN rates include bitstream metadata and payload; latent-only and estimated rates are reported separately. Shared checkpoint/context weights are excluded from per-image BPP and sizes reported.
+- [x] Codec checks cover odd dimensions, index gradients, arithmetic round trips, complete-file BPP, and rejection of mismatching decoder weights.
+- [x] CPU and Apple MPS runs are distinguished in protocols. A fixed seed is not a guarantee of bitwise equality across hardware.
+- [x] Add group author names to the report.
+- [x] Repository: https://github.com/AaronEmmanuel-UofT/ECE1512-Project-B (private; grant graders access before the deadline).
+- [x] Use the course-provided simplified RDVQ scope and explain the published-model differences.
+- [ ] Confirm presentation timing and format.
+
+The full published RDVQ architecture, pretrained model, multi-stage large-scale training, and published benchmark performance are not reproduced by this teaching study.

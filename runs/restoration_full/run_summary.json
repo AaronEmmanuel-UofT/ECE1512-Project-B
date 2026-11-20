@@ -1,0 +1,11 @@
+{
+  "completed_epochs": 10,
+  "selected_epoch": 8,
+  "criterion": "highest mean validation PSNR",
+  "train_images": 12335,
+  "validation_images": 1780,
+  "test_images": 1653,
+  "training_device": "mps",
+  "test_device": "cpu",
+  "test_evaluation_complete": true
+}
