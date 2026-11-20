@@ -1,7 +1,11 @@
 .venv/
+.cache/
 __pycache__/
-*.pyc
-data_1um_bicubic/
-.ipynb_checkpoints/
-runs/user_runs/
+*.py[cod]
 .DS_Store
+data_1um_bicubic/
+.idea/workspace.xml
+.idea/shelf/
+runs/matplotlib-cache/
+runs/**/inputs/
+runs/user_runs/
