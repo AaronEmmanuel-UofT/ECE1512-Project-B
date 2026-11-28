@@ -33,9 +33,15 @@ def split_images(root, manifest, seed=1512):
         raise ValueError('Prepared dataset requires train, val, and test folders')
     if manifest.exists():
         record = json.loads(manifest.read_text())
-        if record['seed'] != seed or record['root'] != str(root):
-            raise ValueError('Existing manifest uses another root/seed. Choose a new manifest path.')
+        if record['seed'] != seed:
+            raise ValueError('Existing manifest uses another seed. Choose a new manifest path.')
+        # Saved image paths are relative to the dataset directory. The recorded
+        # absolute root is provenance, not a restriction on where a clone lives.
+        # Keep the exact saved splits; validate all paths against the current root.
         splits = record['splits']
+        if any(Path(p).is_absolute() or '..' in Path(p).parts
+               for paths in splits.values() for p in paths):
+            raise ValueError('Manifest image paths must stay within the dataset root')
     elif prepared:
         splits = {s: [str(p.relative_to(root)) for p in sorted((root / s).rglob('*'))
                       if p.is_file() and p.suffix.lower() in EXTENSIONS]

@@ -13,6 +13,10 @@ This is a working copy of the instructor starter project. The original ZIP is un
 - `RESULTS_SUMMARY.md` contains readable tables. `report/Project_B_Report.pdf` is an IEEE-format report, with source and figures.
 - The codec is a single-scale teaching approximation, not a complete reproduction of the published RDVQ architecture and training schedule. The report states this limitation.
 
+Repository: https://github.com/AaronEmmanuel-UofT/ECE1512-Project-B (private; graders need access).
+
+Saved split manifests retain the original absolute root as provenance. Their relative image paths are validated under your current dataset folder, so clones can be evaluated on another computer without changing the recorded split.
+
 ## Dataset and splitting
 
 Source: https://huggingface.co/datasets/LeonYe/ADPPatches
@@ -55,7 +59,7 @@ python run_restoration.py --out runs/restoration_pilot_new
 
 Default pilot: 512 training / 128 validation patches, 64x64 crops, three epochs, batch 16, width 32, depth 5, 29,507 parameters, AdamW lr 0.0002, L1 loss, seed 42. The best checkpoint is selected by validation PSNR. Final test images are not evaluated by the default runner. `protocol.json` records the exact input paths and settings.
 
-Saved pilot artifacts are in `runs/restoration_pilot/`: model checkpoints, training history, validation quality metrics, protocol, curves, and representative image comparisons. `inputs/` is omitted from the ZIP because the original dataset and protocol reproduce it.
+Exploratory pilot runs are omitted from this submission package; the completed final restoration and compression runs are included.
 
 A full training run uses all training/validation images and 128x128 crops:
 
@@ -88,7 +92,7 @@ python build_report.py
 
 The training script reuses completed runs with matching protocols; it preserves incomplete runs and refuses to overwrite them. Evaluation must follow all six training runs and does not tune settings on the test set. Context tables are fitted only on training images, using reset augmentation seeds for each configuration.
 
-`runs/compression_study/` contains each run's configuration, selected and last checkpoints, histories, resource records, full-file JPEG comparison, actual DNN streams and decoded examples, and decoding verification. `protocol.json` records the exact shared sampled paths, budget, grid, and initialization policy. Compression training is a limited 1,024-image budget, not a full-dataset run.
+`runs/compression_study/` contains each run's configuration, selected checkpoints, histories, resource records, full-file JPEG comparison, actual DNN streams and decoded examples, and decoding verification. `protocol.json` records the exact shared sampled paths, budget, grid, and initialization policy. Compression training is a limited 1,024-image budget, not a full-dataset run.
 
 To compile the generated IEEE LaTeX source, run Tectonic or your LaTeX installation from `report/`. The supplied `IEEEtran.cls` retains its upstream license. The IEEE PDF is already compiled.
 

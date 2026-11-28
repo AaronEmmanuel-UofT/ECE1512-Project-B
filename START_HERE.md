@@ -1,6 +1,6 @@
 # ECE1512 Project B in PyCharm
 
-The project includes the source code, notebooks, full image dataset, saved models, results and report. Your local Python environment is `.venv` inside this project.
+This portable package includes source code, notebooks, selected saved models, results and the report. Download and prepare the public dataset using README.md. A Python environment and the 2.1 GB dataset are not bundled. The PyCharm run configurations described below apply to Aaron’s configured local project; use the terminal commands in README.md on another computer.
 
 ## Open and run
 
@@ -50,4 +50,4 @@ python project_cli.py verify
 python project_cli.py restoration-pilot
 ```
 
-The coursework scope is the course-provided simplified RDVQ implementation. Its differences from the published model are explained in the report. Add the final GitHub repository link before submitting.
+The coursework scope is the course-provided simplified RDVQ implementation. Its differences from the published model are explained in the report. The report includes the repository link. Grant graders access to the private repository before submitting.
