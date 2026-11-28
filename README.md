@@ -1,8 +1,8 @@
-# ECE1512 Project B - submission package
+# ECE1512 Project B
 
-This is a working copy of the instructor starter project. The original ZIP is unchanged.
+JPEG artifact restoration and learned image compression, implemented from the supplied ECE1512 starter code.
 
-## Current status
+## Experiment summary
 
 - Completed both notebooks' missing exercises and passed correctness, independent metric, gradient, arithmetic coding, complete-file bitrate, and decoder mismatch checks.
 - Completed full restoration training: ten epochs, all 12,335 training patches, validation-selected epoch 8, evaluation on all 1,653 test patches. PSNR gains are 2.04-2.44 dB across Q=10,15,20,25,30.
@@ -13,7 +13,7 @@ This is a working copy of the instructor starter project. The original ZIP is un
 - `RESULTS_SUMMARY.md` contains readable tables. `report/Project_B_Report.pdf` is an IEEE-format report, with source and figures.
 - The codec is a single-scale teaching approximation, not a complete reproduction of the published RDVQ architecture and training schedule. The report states this limitation.
 
-Repository: https://github.com/AaronEmmanuel-UofT/ECE1512-Project-B (private; graders need access).
+Repository: https://github.com/AaronEmmanuel-UofT/ECE1512-Project-B.
 
 Saved split manifests retain the original absolute root as provenance. Their relative image paths are validated under your current dataset folder, so clones can be evaluated on another computer without changing the recorded split.
 
@@ -35,7 +35,7 @@ Source images are never edited. Hard links are preferred, with copying as a fall
 
 ## Environment
 
-Python 3.9.6, PyTorch 2.8.0, and CPU execution were used for the saved pilot. `requirements-tested-macos.txt` records the resolved packages. The general instructor requirements remain in `requirements.txt`.
+The saved experiments use PyTorch 2.8.0; CPU and Apple MPS execution are recorded in the run protocols. `requirements-tested-macos.txt` records the resolved packages. Install dependencies from `requirements.txt`.
 
 ```bash
 python -m venv .venv
@@ -51,26 +51,18 @@ To use the notebooks, also install JupyterLab (`python -m pip install jupyterlab
 
 Do not mix the two module folders in one Python kernel: their helper modules have the same names. Restart the kernel between notebooks.
 
-## Restoration pilot
-
-```bash
-python run_restoration.py --out runs/restoration_pilot_new
-```
-
-Default pilot: 512 training / 128 validation patches, 64x64 crops, three epochs, batch 16, width 32, depth 5, 29,507 parameters, AdamW lr 0.0002, L1 loss, seed 42. The best checkpoint is selected by validation PSNR. Final test images are not evaluated by the default runner. `protocol.json` records the exact input paths and settings.
-
-Exploratory pilot runs are omitted from this submission package; the completed final restoration and compression runs are included.
+## Restoration reproduction
 
 A full training run uses all training/validation images and 128x128 crops:
 
 ```bash
-python run_restoration.py --full --epochs 10 --out runs/restoration_full
+python run_restoration.py --full --epochs 10 --out runs/restoration_reproduction
 ```
 
-This is a starting full-run configuration, not a validated optimal budget. Select the budget using validation. Only after settings are finalized should the held-out test set be evaluated; the runner supports `--evaluate-split test` on a new training run. Evaluate an existing checkpoint without retraining with:
+The saved results use ten epochs and validation-selected checkpoints. Use a new output directory to preserve the provided results. Evaluate the included checkpoint without retraining with:
 
 ```bash
-python evaluate_restoration.py --checkpoint runs/restoration_full/model/best.pt --out runs/restoration_full/test_evaluation --split test
+python evaluate_restoration.py --checkpoint runs/restoration_full/model/best.pt --out runs/restoration_retest --split test
 ```
 
 The output directory must be new. Use validation for tuning and run test evaluation only after fixing settings.
@@ -79,7 +71,7 @@ The output directory must be new. Use validation for tuning and run test evaluat
 
 All metrics use normalized RGB images. PSNR is computed per image before averaging. The restoration exercise's MSE floor is 1e-10 (100 dB for identical images); the compression exercise specifies 1e-12 (120 dB). SSIM is implemented directly in PyTorch with an 11x11 Gaussian window, sigma 1.5, population moments, reflection padding, and full-map averaging. This matches installed TorchMetrics 1.8.2; TorchMetrics is used only as an independent verification reference. The starter notebook's claim that its reference excludes borders does not describe this version's default behavior.
 
-JPEG settings: Pillow RGB, quality as recorded, 4:4:4 subsampling (`subsampling=0`), `optimize=False`. Restoration retains the input JPEG BPP. For 64x64 pilot crops, JPEG header overhead is substantial; these rates should not be generalized to full images.
+JPEG settings: Pillow RGB, quality as recorded, 4:4:4 subsampling (`subsampling=0`), `optimize=False`. Restoration retains the input JPEG BPP. For 64x64 compression crops, JPEG header overhead is substantial; these rates should not be generalized to full images.
 
 ## Compression reproduction
 
@@ -105,11 +97,6 @@ python prepare_dataset.py --source /absolute/path/course_dataset_download/data_1
 
 The download is about 2.1 GB and its SHA256 is verified. Use new empty destinations. The ZIP package omits raw dataset images and pilot input copies; the public URL, checksum, split manifest, and sampled path protocols reproduce them.
 
-## Remaining before submission
+## Reproducibility
 
-1. Add group authors and the Project B GitHub URL to the report; upload code and results to that repository.
-2. Review the explanation of the course-provided simplified RDVQ implementation and its differences from the published model.
-3. Confirm presentation format and timing.
-4. Review `REPRODUCIBILITY_CHECKLIST.md` and the report against the rubric before submitting.
-
-The archive includes both the early pilot and completed experiments. Use the full restoration/test and six-run compression outputs for the report; do not substitute pilot metrics.
+`REPRODUCIBILITY_CHECKLIST.md` records dataset splits, image sizes, JPEG settings, random seeds, codebook settings, rate accounting, and decoding checks, as requested by the assignment. Run `python verify.py` to check metric implementations, gradients and bitstream decoding.

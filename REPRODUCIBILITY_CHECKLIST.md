@@ -19,9 +19,5 @@
 - [x] DNN rates include bitstream metadata and payload; latent-only and estimated rates are reported separately. Shared checkpoint/context weights are excluded from per-image BPP and sizes reported.
 - [x] Codec checks cover odd dimensions, index gradients, arithmetic round trips, complete-file BPP, and rejection of mismatching decoder weights.
 - [x] CPU and Apple MPS runs are distinguished in protocols. A fixed seed is not a guarantee of bitwise equality across hardware.
-- [x] Add group author names to the report.
-- [x] Repository: https://github.com/AaronEmmanuel-UofT/ECE1512-Project-B (private; grant graders access before the deadline).
-- [x] Use the course-provided simplified RDVQ scope and explain the published-model differences.
-- [ ] Confirm presentation timing and format.
 
 The full published RDVQ architecture, pretrained model, multi-stage large-scale training, and published benchmark performance are not reproduced by this teaching study.
