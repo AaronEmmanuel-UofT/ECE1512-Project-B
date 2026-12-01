@@ -99,4 +99,6 @@ The download is about 2.1 GB and its SHA256 is verified. Use new empty destinati
 
 ## Reproducibility
 
+`report/figure_sources.json` maps every experimental figure to its data and plotting script, and gives the original filenames for reconstruction examples. Image numbers identify entries in the evaluation list; they are not class labels.
+
 `REPRODUCIBILITY_CHECKLIST.md` records dataset splits, image sizes, JPEG settings, random seeds, codebook settings, rate accounting, and decoding checks, as requested by the assignment. Run `python verify.py` to check metric implementations, gradients and bitstream decoding.

@@ -1,7 +1,8 @@
 \documentclass[conference]{IEEEtran}
-\usepackage{fontspec}\setmainfont{Times New Roman}
+\usepackage{fontspec}\setmainfont{Times New Roman}\setmonofont{Courier New}
 \usepackage{amsmath,amssymb,graphicx,booktabs,url}
 \usepackage[hidelinks]{hyperref}
+\urlstyle{same}
 \title{JPEG Artifact Restoration and a Teaching Study of Rate--Distortion Vector Quantization}
 \author{\IEEEauthorblockN{Aaron Emmanuel and George Mikhaiel}
 \IEEEauthorblockA{University of Toronto\\ECE1512 Project B}}
@@ -15,22 +16,92 @@ JPEG compression applies an $8\times8$ block discrete cosine transform, quantiza
 
 An analysis transform maps an image to compact latent features; quantization converts those features into discrete symbols; an entropy model assigns probabilities used by a lossless coder; and a synthesis transform reconstructs pixels from the decoded symbols. Quantization introduces distortion, while an inaccurate probability model wastes bits. Joint training must therefore address both reconstruction and the distribution of the transmitted representation. Our study connects those components through the four prescribed papers.
 
-Ball\'e et al.~\cite{balle} jointly optimize nonlinear analysis/synthesis transforms and a factorized entropy model. Additive uniform noise approximates scalar rounding during training; generalized divisive normalization supplies adaptive nonlinear transforms. Residual latent dependence motivates richer priors. The central contribution is to optimize the transform and probability model for the same rate--distortion objective, rather than learning only a reconstruction network. The factorized prior treats symbols as independent and consequently leaves predictable structure unexploited. This gives a useful reference for interpreting our own factorized categorical training prior, although our vector symbols and straight-through relaxation differ from their scalar quantizer.
+\subsection{Ball\'e et al.: Learned Transforms and a Factorized Prior}
+Ball\'e et al.~\cite{balle} learn an analysis transform $g_a$, scalar quantizer, and synthesis transform $g_s$:
+\begin{equation}
+y=g_a(x),\qquad \widehat y=\mathrm{round}(y),\qquad
+\widehat x=g_s(\widehat y).
+\end{equation}
+Three convolution/downsampling stages use generalized divisive normalization (GDN). For pre-normalization channel response $v_i$, the mechanism is
+\begin{equation}
+u_i=\frac{v_i}{\sqrt{\beta_i+\sum_j\gamma_{ij}v_j^2}}.
+\end{equation}
+Learned positive normalization parameters reduce dependencies between feature responses; the decoder uses an approximate inverse normalization. A factorized entropy model gives $p(\widehat y)=\prod_i p_i(\widehat y_i)$. Training replaces rounding with $\widetilde y=y+u$, $u_i\sim\mathcal U(-1/2,1/2)$, and optimizes
+\begin{equation}
+\mathcal L_{\mathrm B}=\mathrm{E}[-\log_2 p(\widetilde y)]
++\eta\,\mathrm{E}[d(x,g_s(\widetilde y))].
+\end{equation}
+Here $d$ is reconstruction distortion and $\eta$ weights fidelity. Noise enables useful gradients through the quantization surrogate; the entropy penalty encourages features that can be described with fewer bits. Arithmetic coding uses quantized features at deployment. Remaining latent dependencies limit the independent prior, motivating conditional models.
 
-Minnen et al.~\cite{minnen} combine a hyperprior with autoregressive context to predict conditional Gaussian means and scales. Both main and side-information bits contribute to rate. Causal prediction improves modeling but increases sequential decoding work. The hyperprior communicates image-dependent distribution information through a second coded stream; already decoded neighbors supply complementary context without another side stream. This separates two sources of predictability that a fixed marginal prior cannot express. Its practical limitation is that more accurate conditional probabilities require the decoder to wait for the conditioning symbols. Our fitted left/up context coder uses a much simpler causal dependency and does not reproduce the learned Gaussian hyperprior.
+\subsection{Minnen et al.: Hyperprior Plus Causal Context}
+Minnen et al.~\cite{minnen} combine a transmitted hyperlatent $\widehat z$ with already decoded main-latent context $\widehat y_{<i}$. Their entropy-parameter network predicts
+\begin{equation}
+(\mu_i,\sigma_i)=f\bigl(h_s(\widehat z),c(\widehat y_{<i})\bigr).
+\end{equation}
+The conditional probability of an integer symbol is Gaussian mass over its unit quantization bin:
+\begin{equation}
+p(\widehat y_i\mid\widehat z,\widehat y_{<i})=
+\int_{\widehat y_i-1/2}^{\widehat y_i+1/2}
+\mathcal N(t;\mu_i,\sigma_i^2)\,dt.
+\end{equation}
+The model minimizes $R_y+R_z+\eta D$, where
+\begin{align}
+R_y&=\mathrm{E}\!\left[-\sum_i\log_2p(\widehat y_i\mid\widehat z,\widehat y_{<i})\right],\\
+R_z&=\mathrm{E}[-\log_2p(\widehat z)].
+\end{align}
+The hyperprior communicates image-specific information; causal neighbors supply complementary information without an extra side stream. Better predicted means and scales increase symbol likelihoods and can reduce main-stream rate, but side-information cost must also be counted. Sequential spatial conditioning slows decoding. This is an entropy-model innovation within a scalar-quantized codec, not a vector-codebook or classification model.
 
-ELIC~\cite{elic} combines uneven channel groups with spatial checkerboard context and hyperprior information. Residual bottleneck transforms improve the rate--speed tradeoff. Group dependencies remain, so improved parallelism does not imply fully independent decoding. Uneven groups allocate different channel counts to successive decoding stages, while spatial context divides a group into positions that can be processed in parallel. Thus ELIC explicitly considers computational order as well as compression quality. It is a scalar-latent approach, whereas RDVQ optimizes assignments to discrete codewords. Neither ELIC's efficiency nor its benchmark accuracy is established by our small CNN experiment.
+\subsection{ELIC: Uneven Groups and Parallel Spatial Context}
+ELIC~\cite{elic} addresses the rate--latency tradeoff using residual bottleneck transforms and an uneven space--channel context model. The $M$ latent channels are divided into groups of sizes $16,16,32,64,M-128$. In each group $g$, checkerboard anchors $A$ are decoded before non-anchors $N$. Its dependency structure can be written schematically as
+\begin{align}
+p(\widehat y\mid\widehat z)=\prod_g\bigl[&p(\widehat y_A^{(g)}\mid\widehat z,\widehat y^{(<g)})\nonumber\\
+&\cdot p(\widehat y_N^{(g)}\mid\widehat z,\widehat y^{(<g)},\widehat y_A^{(g)})\bigr].
+\end{align}
+Hyperprior and earlier groups condition both passes; anchors add spatial information for non-anchors. Symbols within a pass are processed in parallel. Small early groups provide context to larger later groups, reducing the number of sequential stages relative to densely autoregressive decoding. The objective remains $R_y+R_z+\eta D$ with learned conditional entropy parameters. Dependencies between groups and between the two passes remain; parallel decoding therefore does not mean independent symbols. ELIC improves coding efficiency and computational order rather than introducing vector quantization.
 
-RDVQ~\cite{rdvq} provides a differentiable index-distribution rate branch while retaining hard reconstruction and coding. Its multi-scale tokenizer and masked Transformer differ from our single-scale CNN and factorized prior. The original also uses staged training, a frozen codebook during joint fine-tuning, and perceptual objectives; those are outside the supplied teaching implementation. Relative to Ball\'e, RDVQ replaces scalar latent rounding with vector-codebook assignments and a discrete index rate branch. Relative to Minnen and ELIC, it emphasizes making vector quantization compatible with rate optimization rather than only strengthening a scalar entropy prior. Its richer tokenizer, entropy network, training stages, and perceptual terms require resources and assumptions absent from this exercise. Consequently, explaining the mechanism does not establish reproduction of the published operating points.
+\subsection{RDVQ: A Differentiable Rate-to-Encoder Path}
+RDVQ~\cite{rdvq} forms multi-scale latent vectors $y_i$, hard codeword indices $k_i$, and relaxed assignments
+\begin{equation}
+k_i=\arg\min_k\|y_i-e_k\|^2,\quad
+p_{ik}=\frac{\exp(-\|y_i-e_k\|^2/\tau)}{\sum_j\exp(-\|y_i-e_j\|^2/\tau)}.
+\end{equation}
+Its masked Transformer predicts $q_\psi(k_i\mid k_{<i})$ in a dependency-aware order. The rate surrogate is cross-entropy:
+\begin{equation}
+R_{\rm soft}=\mathrm{E}_i\!\left[-\sum_k p_{ik}\log_2q_\psi(k\mid k_{<i})\right].
+\end{equation}
+Unlike hard argmin, $p_{ik}$ provides a rate gradient to the encoder. Reconstruction and coding still use hard codewords. The published loss is $\mathcal L_D+\lambda\mathcal L_R$, with
+\begin{equation}
+\mathcal L_D=\mathcal L_{\rm codebook}+\mathcal L_{\rm MSE}
++\mathcal L_{\rm LPIPS}+0.1\mathcal L_{\rm GAN}.
+\end{equation}
+Codebook loss aligns latent vectors and embeddings; MSE measures pixel fidelity, LPIPS compares perceptual features, and adversarial training encourages realistic appearance. Perceptual realism need not preserve exact source detail. Staged training freezes the codebook for joint rate--distortion fine-tuning. Our teaching model omits the multi-scale Transformer and perceptual objectives; it does not reproduce the published system or benchmark performance.
+
+\subsection{What This Study Tests}
+The reviewed methods are complete learned-compression frameworks; their transforms and probability models have different roles. Our residual CNN is a restoration model, and PSNR/SSIM are assessment metrics. We do not present established codebook-size changes, rate weighting, or context coding as new inventions. The contribution of this coursework is an implemented, decodable teaching baseline and a controlled measurement of these design choices on the declared dataset. An improvement on these crops does not establish a new state-of-the-art codec.
 
 \section{Data and Evaluation Protocol}
-The notebook-specified ADPPatches archive contains 15,768 PNG patches. Original split folders share source-image names after removing patch counters and crop suffixes. We therefore group all patches from the same named source image together, then partition 98 groups with seed 1512: 78/10/10 groups yield 12,335/1,780/1,653 train/validation/test patches. No duplicate image bytes are accepted by the preparation script. This grouping rule is based on filenames, not an independently verified biological identity annotation. The dataset URL, archive checksum, and exact path manifests are provided.
+The notebook-specified ADPPatches archive contains 15,768 PNG patches. Original split folders share source-image names after removing patch counters and crop suffixes. We therefore group all patches from the same named source image together, then partition 98 groups with seed 1512: 78/10/10 groups yield 12,335/1,780/1,653 train/validation/test patches. No duplicate image bytes are accepted by the preparation script. This grouping rule is based on filenames, not an independently verified biological identity annotation. The dataset URL, archive checksum, and exact path manifests are provided~\cite{data}.
 
 All methods use RGB values in $[0,1]$. PSNR is computed per image and averaged, rather than taking the logarithm of a dataset-averaged error. RGB SSIM uses an $11\times11$ Gaussian window, $\sigma=1.5$, population moments, reflection padding, and full-map averaging. For image $i$, $\mathrm{MSE}_i$ averages squared error over all RGB pixels and $\mathrm{PSNR}_i=10\log_{10}(1/\max(\mathrm{MSE}_i,\epsilon))$. The restoration exercise uses $\epsilon=10^{-10}$; compression uses $10^{-12}$. This affects identical-image checks rather than the reported lossy reconstructions. Local SSIM is
 \begin{equation}
 \frac{(2\mu_x\mu_y+C_1)(2\sigma_{xy}+C_2)}{(\mu_x^2+\mu_y^2+C_1)(\sigma_x^2+\sigma_y^2+C_2)},
 \end{equation}
 with $C_1=0.01^2$, $C_2=0.03^2$, and Gaussian-weighted population moments. Channel and spatial scores are averaged per image. Our implementations are checked against analytic examples and an independent TorchMetrics reference. JPEG uses Pillow with 4:4:4 subsampling and optimization disabled. No held-out image is used for warmup, codebook initialization, context fitting, or checkpoint selection. Repeated patches from one source are correlated; filename grouping reduces this particular leakage risk but does not prove patient-level independence. Compression uses a fixed smaller sample for computational feasibility, so its sample size is deliberately distinguished from the full restoration evaluation. Different experiment crop sizes are stated below; comparisons within each task use identical crops.
+
+\subsection{Figure Provenance and Identifier Meaning}
+All experimental plots and image panels in this report are generated by our scripts from the recorded evaluations, rather than borrowed from the reviewed papers. Restoration example numbers index the lexicographically sorted test filenames. Compression ``image 0'' and ``image 1'' index the seed-1512 sampled test list in \texttt{protocol.json}; they are not pathology class IDs. No classification labels or class predictions are used in the restoration/compression losses or evaluation. The original filename stems identify source files for grouping, not verified diagnostic categories. Table~\ref{tab:examples} makes the displayed examples traceable, and \texttt{report/figure\_sources.json} records figure-to-file and script mappings.
+\begin{table}[t]
+\caption{Exact source patches for the displayed reconstruction examples. All paths are relative to the prepared dataset root.}
+\centering\scriptsize
+\begin{tabular}{lp{.65\columnwidth}}\toprule
+Example & Source path\\\midrule
+Restoration 000 & \path{test/000001_114.png_crop_56.png}\\
+Restoration 001 & \path{test/000002_BC38_R04.png_crop_285.png}\\
+Compression image 0 & \path{test/003121_P2.png_crop_99.png}\\
+Compression image 1 & \path{test/009111_BC38_R04.png_crop_189.png}\\\bottomrule
+\end{tabular}\label{tab:examples}
+\end{table}
+
 
 \section{JPEG Restoration}
 The network has five $3\times3$ convolutional layers, width 32, ReLU hidden activations, and 29,507 parameters. It predicts a residual correction:
@@ -60,13 +131,13 @@ Q & BPP & JPEG PSNR & CNN PSNR & JPEG SSIM & CNN SSIM\\\midrule
 \end{figure}
 \begin{figure}[t]
 \centering\includegraphics[width=\columnwidth]{../runs/restoration_full/test_evaluation/examples/comparison_000_q10.png}
-\caption{A fixed test example at Q10: original, JPEG, and CNN reconstruction, with aligned center detail.}\label{fig:restore10}
+\caption{A fixed test example at Q10: original, JPEG, and CNN reconstruction, with aligned center detail. Source: our held-out ADPPatches evaluation; exact patch in Table~\ref{tab:examples}.}\label{fig:restore10}
 \end{figure}
 The test gains range from 2.04--2.44 dB. The gain is 2.42 dB at Q10 and 2.04 dB at Q30, while unseen qualities Q15 and Q25 gain 2.44 and 2.19 dB. This demonstrates interpolation across the trained degradation levels on this dataset. Figure~\ref{fig:restore10} shows reduced block boundaries and smoother transitions after restoration, although some fine texture remains softer than the original. The residual network can learn contextual corrections to quantization errors but cannot uniquely recover information discarded by JPEG. Aggregate SSIM and representative examples should therefore be considered together. This experiment does not establish generalization beyond this dataset or provide uncertainty across random seeds.
 
 \begin{figure}[t]
 \centering\includegraphics[width=\columnwidth]{../runs/restoration_full/test_evaluation/examples/comparison_001_q25.png}
-\caption{A second fixed test patch at unseen quality Q25, with the same original/JPEG/CNN ordering and aligned detail.}\label{fig:restore25}
+\caption{A second fixed test patch at unseen quality Q25, with the same original/JPEG/CNN ordering and aligned detail. Source: our evaluation; exact patch in Table~\ref{tab:examples}.}\label{fig:restore25}
 \end{figure}
 Figure~\ref{fig:restore25} provides a second image and an intermediate quality rather than selecting only the most severe compression case. At Q25, the aggregate SSIM increases from 0.8646 to 0.9081; at Q10 it increases from 0.7807 to 0.8478. These changes are consistent with the PSNR improvements, but neither scalar metric guarantees preservation of every narrow structure. The qualitative panels should be inspected for softened boundaries and lost local variation as well as suppression of JPEG artifacts. Only the transmitted JPEG bytes define the reported BPP: the restoration network is shared processing at the receiver and does not retroactively reduce that file size.
 
@@ -75,7 +146,7 @@ Figure~\ref{fig:restore25} provides a second image and an intermediate quality r
 We implement the course-provided simplified RDVQ pipeline. The Project B lecture explicitly introduces a simplified rate objective, and the supplied starter defines the single-scale CNN, categorical prior, quantizer interface, and file codec~\cite{course}. The completed exercises supply the differentiable assignments and quality metrics. Table~\ref{tab:scope} distinguishes this course implementation from the published system~\cite{rdvq}.
 \begin{table}[t]
 \caption{Published RDVQ and the course-provided implementation.}
-\centering\scriptsize
+\centering\scriptsize\setlength{\tabcolsep}{3pt}
 \begin{tabular}{p{.18\columnwidth}p{.35\columnwidth}p{.35\columnwidth}}\toprule
 Component & Published RDVQ~\cite{rdvq} & Course implementation\\\midrule
 Latents & Multi-scale hierarchy & Single-scale vector grid\\
@@ -125,7 +196,7 @@ Reported actual BPP is $8\times\text{complete file bytes}/(HW)$ for both methods
 The fitted arithmetic context probabilities are stored in the shared checkpoint. A header and model fingerprint allow the decoder to interpret an individual stream, but they do not replace its neural weights or codebook. We check both index recovery and agreement of the reconstructed output with hard inference. All 1,536 test streams across six configurations pass round-trip reconstruction checks, and each configuration is also checked after loading a decoder independently. These checks establish implementation consistency, not generalization quality.
 
 \section{Compression Evaluation and Ablations}
-Two factors are varied independently: $K=64,128,256$ at $\lambda=10^{-4}$, and $\lambda=0,10^{-4},10^{-3},10^{-2}$ at $K=256$. The shared baseline produces six distinct runs. Dataset paths, crop size, seed, optimizer, warmup, temperature policy, and training budget are fixed. Context tables are fitted only to training images. All grid settings are fixed before test evaluation. Every tested DNN stream is decoded and its reconstruction checked against hard inference; mismatching checkpoints are rejected by the codec.
+Two factors are varied independently: $K=64,128,256$ at $\lambda=10^{-4}$, and $\lambda=0,10^{-4},10^{-3},10^{-2}$ at $K=256$. The shared baseline produces six distinct runs. The capacity hypothesis is that more codewords can represent more local patterns, at the cost of additional index uncertainty and shared parameters. The rate-weight hypothesis is that a stronger cost for unpredictable indices can reduce storage while increasing reconstruction error. Neither hypothesis guarantees a monotonic outcome after finite optimization; we evaluate hard-decoded quality and measured bytes rather than treating either training surrogate as proof. Dataset paths, crop size, seed, optimizer, warmup, temperature policy, and training budget are fixed. Context tables are fitted only to training images. All grid settings are fixed before test evaluation. Every tested DNN stream is decoded and its reconstruction checked against hard inference; mismatching checkpoints are rejected by the codec.
 
 \begin{table}[t]
 \caption{Controlled compression studies on the same 256 held-out $64\times64$ crops. Full BPP includes the DNN header; latent BPP excludes it.}
@@ -175,11 +246,11 @@ At fixed rate weight, increasing K from 64 to 256 changes complete-file BPP from
 
 \begin{figure*}[t]
 \centering\includegraphics[width=.93\textwidth]{figures/codebook_examples.png}
-\caption{Codebook-size ablation at fixed $\lambda=10^{-4}$ on the first two test examples. Labels are per-image complete-file BPP and PSNR from the actual decoded stream; the originals are identical across runs.}\label{fig:k}
+\caption{Codebook-size ablation at fixed $\lambda=10^{-4}$ on the first two test examples. Labels are per-image complete-file BPP and PSNR from the actual decoded stream; the originals are identical across runs. Image numbers are sampled-list indices, not class IDs (Table~\ref{tab:examples}). Source: our decoded streams and per-image CSVs.}\label{fig:k}
 \end{figure*}
 \begin{figure*}[t]
 \centering\includegraphics[width=.98\textwidth]{figures/rate_weight_examples.png}
-\caption{Rate-weight ablation at fixed $K=256$ on the same two examples. Fine differences must be interpreted alongside the aggregate metrics; the figure does not claim each pixel improves monotonically.}\label{fig:lambda}
+\caption{Rate-weight ablation at fixed $K=256$ on the same two examples. Fine differences must be interpreted alongside the aggregate metrics; the figure does not claim each pixel improves monotonically. Source: our decoded streams and per-image CSVs; patch IDs are defined in Table~\ref{tab:examples}.}\label{fig:lambda}
 \end{figure*}
 \subsection{Interpreting the Controlled Ablations}
 Increasing K from 64 to 256 raises PSNR by 0.91 dB and SSIM by 0.0122, while complete-file BPP increases by 0.277. The K128 point lies between these endpoints. Larger codebooks offer more reconstruction vectors but also more symbol choices to describe, so improved fidelity has a measured storage cost. Codebook size also changes the shared parameter count and initialization problem; it is a capacity intervention, not a guarantee of equal optimization difficulty. Figure~\ref{fig:k} shows the corresponding decoded images on two fixed examples without changing the test crop.
@@ -191,6 +262,8 @@ The baseline's 32.31 dB exceeds JPEG Q50's roughly 32.18 dB at substantially low
 
 For the baseline, the estimated rate is 1.934 BPP, arithmetic payload rate is 1.211 BPP, and full-file rate is 1.523 BPP. The factorized prior estimates independent symbol costs, whereas the actual context model exploits neighboring symbols; coding overhead then adds bytes back. The roughly 0.312 BPP difference between payload and full stream is important on a $64\times64$ crop. JPEG is also charged for its complete file, including tables and headers. This is a fair accounting rule for the tested inputs, but it is not evidence that the same advantage persists on full-resolution images.
 
+A reconstruction that appears smoother is not automatically more faithful: subtle tissue detail can be removed together with compression artifacts. Higher PSNR or SSIM measures agreement under those particular metrics, not diagnostic validity. Likewise, a lower estimated rate can reflect a better prior or different assignments without guaranteeing a smaller coded file. Our interpretation therefore requires the measured file rate, both quality metrics, and aligned reconstructions together. We do not claim that artifact suppression restores ground-truth diagnostic information, that a larger K is universally preferable, or that these limited ablations isolate every cause of the observed changes.
+
 \section{Limitations and Reproducibility}
 The teaching codec omits the published RDVQ multi-scale autoregressive model and its complete training and perceptual objectives; its results must be described as a simplified mechanism study. Single-seed, limited-budget ablations cannot establish benchmark competitiveness or uncertainty. Small crops amplify file-header overhead. A factorized training prior and a separately fitted context coder can produce different estimated and measured rate trends. Full-file rates and checkpoint sizes should therefore be interpreted jointly.
 
@@ -199,11 +272,12 @@ The accompanying code contains source-disjoint manifests, dataset checksum, conf
 \section{Conclusion}
 On this held-out source-group partition, residual JPEG restoration improves PSNR and SSIM across all five required qualities without changing the input bitrate. The learned compression study demonstrates integer-codebook transmission, differentiable rate-aware training, and a measurable capacity/rate tradeoff in six controlled configurations. Complete-file measurement and successful independent decoding support the validity of the reported implementation. The limited training budget, shared-model assumption, small crops, and simplified architecture restrict the scope of those findings; they do not reproduce the complete published RDVQ system.
 
-\begin{thebibliography}{5}
+\begin{thebibliography}{6}
 \bibitem{balle} J. Ball\'e, V. Laparra, and E. P. Simoncelli, ``End-to-end optimized image compression,'' ICLR, 2017, arXiv:1611.01704 (2016 preprint).
 \bibitem{minnen} D. Minnen, J. Ball\'e, and G. Toderici, ``Joint autoregressive and hierarchical priors for learned image compression,'' NeurIPS, 2018, arXiv:1809.02736.
 \bibitem{elic} D. He et al., ``ELIC: Efficient learned image compression with unevenly grouped space-channel contextual adaptive coding,'' CVPR, 2022, pp. 5718--5727, arXiv:2203.10886.
 \bibitem{rdvq} S. Jiang et al., ``Differentiable vector quantization for rate-distortion optimization of generative image compression,'' CVPR, 2026, pp. 14440--14450, arXiv:2604.10546.
 \bibitem{course} L. Ye, ``ECE1512 Project B: From DNN image restoration to learned image compression,'' course lecture slides, November 2026, slides 11--13, and accompanying Project B starter code.
+\bibitem{data} L. Ye, ``ADPPatches,'' public course dataset, Hugging Face, \url{https://huggingface.co/datasets/LeonYe/ADPPatches}, accessed November 30, 2026.
 \end{thebibliography}
 \end{document}

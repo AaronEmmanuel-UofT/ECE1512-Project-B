@@ -1,0 +1,55 @@
+{
+  "dataset": "LeonYe/ADPPatches",
+  "dataset_url": "https://huggingface.co/datasets/LeonYe/ADPPatches",
+  "identifier_semantics": "Local evaluation-list positions, not disease class IDs. No class labels are used.",
+  "restoration_examples": {
+    "000": "test/000001_114.png_crop_56.png",
+    "001": "test/000002_BC38_R04.png_crop_285.png"
+  },
+  "compression_examples": {
+    "image_0": "test/003121_P2.png_crop_99.png",
+    "image_1": "test/009111_BC38_R04.png_crop_189.png"
+  },
+  "figures": [
+    {
+      "asset": "runs/restoration_full/test_evaluation/quality_curves.png",
+      "script": "evaluate_restoration.py",
+      "data": "runs/restoration_full/test_evaluation/quality_metrics.csv"
+    },
+    {
+      "asset": "runs/restoration_full/test_evaluation/examples/comparison_000_q10.png",
+      "script": "jpeg_restoration_notebook/visualize.py",
+      "example": "restoration 000"
+    },
+    {
+      "asset": "runs/restoration_full/test_evaluation/examples/comparison_001_q25.png",
+      "script": "jpeg_restoration_notebook/visualize.py",
+      "example": "restoration 001"
+    },
+    {
+      "asset": "runs/compression_study/ablation_rate_distortion_zoom.png",
+      "script": "plot_results.py",
+      "data": "runs/compression_study/test_ablation_summary.json"
+    },
+    {
+      "asset": "report/figures/full_rate_distortion.png",
+      "script": "build_submission_figures.py",
+      "data": "runs/compression_study/k256_lambda0.0001/test_comparison/summary.json"
+    },
+    {
+      "asset": "report/figures/codebook_examples.png",
+      "script": "build_submission_figures.py",
+      "data": "runs/compression_study/*/test_comparison/per_image.csv"
+    },
+    {
+      "asset": "report/figures/rate_weight_examples.png",
+      "script": "build_submission_figures.py",
+      "data": "runs/compression_study/*/test_comparison/per_image.csv"
+    },
+    {
+      "asset": "runs/compression_study/k256_lambda0.0001/test_comparison/decoded_image_comparison.png",
+      "script": "dnn_compression_notebook/comparison.py",
+      "example": "compression image_0"
+    }
+  ]
+}
