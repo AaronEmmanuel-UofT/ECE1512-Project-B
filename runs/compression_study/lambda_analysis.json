@@ -1,0 +1,61 @@
+{
+  "objective": "D + lambda R",
+  "codebook_size": 256,
+  "common_fit_config": {
+    "epochs": 40,
+    "lr": 0.0002,
+    "temperature_start": 0.022272346541285515,
+    "temperature_end": 0.004454469308257103
+  },
+  "seed": 1512,
+  "training_epochs_per_run": 40,
+  "crop_size": 64,
+  "test_images": 256,
+  "runs": [
+    {
+      "run": "k256_lambda0",
+      "lambda_value": 0.0,
+      "images": 256,
+      "actual_bpp": 1.5256576538085938,
+      "estimated_bpp": 2.0,
+      "payload_bpp": 1.2136688232421875,
+      "mean_psnr": 32.4275944209904,
+      "mean_ssim": 0.9257268782239407,
+      "file_rate_reduction_percent_vs_lambda_zero": 0.0
+    },
+    {
+      "run": "k256_lambda0.0001",
+      "lambda_value": 0.0001,
+      "images": 256,
+      "actual_bpp": 1.522613525390625,
+      "estimated_bpp": 1.9336922289803624,
+      "payload_bpp": 1.210662841796875,
+      "mean_psnr": 32.3144303986225,
+      "mean_ssim": 0.9262103864457458,
+      "file_rate_reduction_percent_vs_lambda_zero": 0.19952893169509212
+    },
+    {
+      "run": "k256_lambda0.001",
+      "lambda_value": 0.001,
+      "images": 256,
+      "actual_bpp": 1.4280166625976562,
+      "estimated_bpp": 1.9095902838744223,
+      "payload_bpp": 1.115936279296875,
+      "mean_psnr": 32.255991569308435,
+      "mean_ssim": 0.9241595230996609,
+      "file_rate_reduction_percent_vs_lambda_zero": 6.399927989558485
+    },
+    {
+      "run": "k256_lambda0.01",
+      "lambda_value": 0.01,
+      "images": 256,
+      "actual_bpp": 1.1410369873046875,
+      "estimated_bpp": 1.8447229503653944,
+      "payload_bpp": 0.8291778564453125,
+      "mean_psnr": 31.23556448915323,
+      "mean_ssim": 0.9117136460263282,
+      "file_rate_reduction_percent_vs_lambda_zero": 25.210155472543516
+    }
+  ],
+  "scope": "Completed teaching-codec training ablation; not a controlled lambda sweep of the official pretrained model"
+}

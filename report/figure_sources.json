@@ -84,5 +84,13 @@
     "protocol": "runs/official_rdvq/slice_ablation/protocol.json",
     "measurements": "runs/official_rdvq/slice_ablation/slices_*/per_image.csv and the saved 28-slice baseline",
     "examples": "Fixed compression test positions 0 and 1; same paths as other compression examples"
+  },
+  "lambda_response": {
+    "asset": "report/lambda_response.png",
+    "script": "build_lambda_analysis.py",
+    "data": "runs/compression_study/k256_lambda*/test_comparison/per_image.csv",
+    "summary": "runs/compression_study/lambda_analysis.json",
+    "protocol": "runs/compression_study/protocol.json",
+    "scope": "Existing four trained teaching-model runs at fixed K=256; 256 identical 64-pixel crops; not an official-model lambda sweep"
   }
 }

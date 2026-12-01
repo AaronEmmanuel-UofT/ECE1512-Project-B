@@ -287,7 +287,7 @@ At fixed rate weight, increasing K from 64 to 256 changes complete-file BPP from
 \subsection{Interpreting the Controlled Ablations}
 Increasing K from 64 to 256 raises PSNR by 0.91 dB and SSIM by 0.0122, while complete-file BPP increases by 0.277. The K128 point lies between these endpoints. Larger codebooks offer more reconstruction vectors but also more symbol choices to describe, so improved fidelity has a measured storage cost. Codebook size also changes the shared parameter count and initialization problem; it is a capacity intervention, not a guarantee of equal optimization difficulty. Figure~\ref{fig:k} shows the corresponding decoded images on two fixed examples without changing the test crop.
 
-Increasing the rate weight from zero to 0.01 reduces complete-file rate by approximately 25.2\%, with a 1.19 dB PSNR reduction and 0.0140 SSIM reduction. At 0.001, PSNR remains close to the 0.0001 baseline while BPP falls from 1.523 to 1.428. These measured operating points demonstrate a tradeoff, but one seed and finite optimization cannot establish the best achievable frontier. The zero-weight run has slightly higher PSNR and slightly lower SSIM than the baseline, illustrating that these two metrics need not rank every configuration identically. Figure~\ref{fig:lambda} provides reconstruction evidence for the full rate-weight family.
+@@LAMBDAANALYSIS@@
 
 \subsection{Fairness and Rate Accounting}
 The baseline's 32.31 dB exceeds JPEG Q50's roughly 32.18 dB at substantially lower complete-file rate, but this is a comparison between measured operating points, not a matched-rate interpolation or a published benchmark claim. Table~\ref{tab:jpeg} and Figure~\ref{fig:full} preserve all tested JPEG settings so that the nearest low-rate point alone cannot dominate interpretation. JPEG reaches higher absolute quality as its file size increases. We do not report BD-rate because the measured ranges and small-image header floor make such a summary difficult to interpret reliably.
@@ -315,6 +315,8 @@ On this held-out source-group partition, residual JPEG restoration improves PSNR
 \end{thebibliography}
 \end{document}
 '''
+    from build_lambda_analysis import build as build_lambda_analysis
+    content = content.replace('@@LAMBDAANALYSIS@@', build_lambda_analysis())
     from build_rdvq_architecture import build as build_architecture
     build_architecture()
     from build_official_figures import build as build_official

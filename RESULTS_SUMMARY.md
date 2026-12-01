@@ -50,3 +50,7 @@ One fixed author checkpoint (`lam_4.8_tau_0.1.pt`), all 256 prespecified center 
 All 512 new files decode their transmitted indices exactly; omitted suffix indices are generated, not losslessly recovered. Each reduced-prefix setting additionally passes fresh-process floating reconstruction verification. The existing all-28-slice baseline is reused. Generated suffix coincidence with encoder indices is 14.1% (12 slices) and 16.9% (20 slices), demonstrating why generated detail must not be described as recovered tissue structure.
 
 The final report uses IEEE double-column conference style, with the body starting at the abstract and includes a source-attributed architecture schematic.
+
+## Explicit objective-weight analysis
+
+The fixed-K=256 lambda sweep (0, 0.0001, 0.001, 0.01) is analyzed separately in the report. Raising lambda from 0 to 0.01 reduces complete-file BPP by 25.2%, from 1.526 to 1.141, at a PSNR reduction from 32.43 to 31.24 dB and SSIM reduction from 0.9257 to 0.9117. Lambda 0.001 saves 6.2% of file bits relative to 0.0001 with a 0.06 dB PSNR reduction. The report explains the different estimated, payload, and complete-file trends and the slight non-monotonic SSIM response at weak regularization. `build_lambda_analysis.py` recomputes these findings from the existing trained runs; no new training is claimed.
