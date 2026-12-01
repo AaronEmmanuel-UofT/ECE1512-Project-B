@@ -1,0 +1,20 @@
+[
+  {
+    "filename": "lam_0.8_tau_0.01.pt",
+    "url": "https://huggingface.co/CVLUESTC/RDVQ/resolve/main/lam_0.8_tau_0.01.pt?download=true",
+    "bytes": 1007856746,
+    "sha256": "3390ca00b793b3cae2eb0965fdcd046f686f6efadff06e4f39af72b1e0285c21"
+  },
+  {
+    "filename": "lam_4.8_tau_0.1.pt",
+    "url": "https://huggingface.co/CVLUESTC/RDVQ/resolve/main/lam_4.8_tau_0.1.pt?download=true",
+    "bytes": 1007856193,
+    "sha256": "827aaab038626bb306fc30fac37634eece418dd02bd4617f88e65d8d19e92294"
+  },
+  {
+    "filename": "lam_12_tau_0.1.pt",
+    "url": "https://huggingface.co/CVLUESTC/RDVQ/resolve/main/lam_12_tau_0.1.pt?download=true",
+    "bytes": 1007855640,
+    "sha256": "0c8b29e5310f2c096e046f7e415e14919135424949006a1fa3198ee6517c9861"
+  }
+]

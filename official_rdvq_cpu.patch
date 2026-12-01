@@ -1,0 +1,35 @@
+diff --git a/tokenizer/tokenizer_image/models/ar_predictor.py b/tokenizer/tokenizer_image/models/ar_predictor.py
+index 17dccf2..a851623 100644
+--- a/tokenizer/tokenizer_image/models/ar_predictor.py
++++ b/tokenizer/tokenizer_image/models/ar_predictor.py
+@@ -54,7 +54,7 @@ class VQ_AR_Predictor(CompressionModel):
+         self.input_proj = nn.Linear(in_channels, d_model)
+         self.use_patch_ck_ar = use_patch_ck_ar
+         # causal_mask, mask_all_training = self.generate_MS_ck_mask([(4,4), (8,8), (16,16)], device="cuda")
+-        _, mask_all_training = generate_MS_ck_mask([(4,4), (8,8), (16,16)], device="cuda", use_patch_ck_ar=self.use_patch_ck_ar, k=self.num_ar_per_scale)
++        _, mask_all_training = generate_MS_ck_mask([(4,4), (8,8), (16,16)], device=self.start_token.device, use_patch_ck_ar=self.use_patch_ck_ar, k=self.num_ar_per_scale)
+ 
+         self.transformer = MS_input_transformer(d_model=d_model, nhead=nhead, num_layers=num_layers, vocab_size=V_size, use_tok_embedding=False, use_patch_ck_ar=self.use_patch_ck_ar)
+ 
+diff --git a/tokenizer/tokenizer_image/models/ar_transformer.py b/tokenizer/tokenizer_image/models/ar_transformer.py
+index bf0c434..c22402d 100644
+--- a/tokenizer/tokenizer_image/models/ar_transformer.py
++++ b/tokenizer/tokenizer_image/models/ar_transformer.py
+@@ -262,7 +262,7 @@ class Transformer_MS_input(nn.Module):
+         device = next(self.parameters()).device
+         attn_bias, mask_all_training = generate_MS_ck_mask(input_shape=shape_list, device="cpu", use_patch_ck_ar=self.config.use_MS_ck_ar, k=k)
+         # print(f"mask_all_training.shape:",mask_all_training.shape)
+-        self.freqs_cis = precompute_freqs_MS_2d(shape_list=shape_list, head_dim=self.head_dim, base=self.config.rope_base, mask_all=mask_all_training, use_patch_ck_ar=self.config.use_MS_ck_ar)
++        self.freqs_cis = precompute_freqs_MS_2d(shape_list=shape_list, head_dim=self.head_dim, base=self.config.rope_base, device=mask_all_training.device, mask_all=mask_all_training, use_patch_ck_ar=self.config.use_MS_ck_ar)
+         self.attn_bias = attn_bias
+         self.mask_all = mask_all_training
+         start_idx = [0] + [k*2**i for i in range(len(shape_list)-1)]
+@@ -337,7 +337,7 @@ class Transformer_MS_input(nn.Module):
+             assert shape_list is not None
+             mask, mask_all_training = generate_MS_ck_mask(input_shape=shape_list, device="cpu", use_patch_ck_ar=self.config.use_MS_ck_ar)
+             mask_all_training = mask_all_training.to(device)
+-            freqs_cis = precompute_freqs_MS_2d(shape_list=shape_list, head_dim=self.head_dim, base=self.config.rope_base, mask_all=mask_all_training, use_patch_ck_ar=self.config.use_MS_ck_ar).to(device)
++            freqs_cis = precompute_freqs_MS_2d(shape_list=shape_list, head_dim=self.head_dim, base=self.config.rope_base, device=mask_all_training.device, mask_all=mask_all_training, use_patch_ck_ar=self.config.use_MS_ck_ar).to(device)
+             alibi_bias = self.build_alibi_for_all_slices(shape_list, device=device) if self.config.use_alibi_bias else None
+             # alibi_bias = alibi_bias.cpu()
+             

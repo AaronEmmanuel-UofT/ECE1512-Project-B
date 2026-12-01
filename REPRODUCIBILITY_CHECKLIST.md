@@ -20,4 +20,14 @@
 - [x] Codec checks cover odd dimensions, index gradients, arithmetic round trips, complete-file BPP, and rejection of mismatching decoder weights.
 - [x] CPU and Apple MPS runs are distinguished in protocols. A fixed seed is not a guarantee of bitwise equality across hardware.
 
-The full published RDVQ architecture, pretrained model, multi-stage large-scale training, and published benchmark performance are not reproduced by this teaching study.
+The controlled teaching study uses a simplified architecture. A separate frozen-weight evaluation uses the full official RDVQ architecture and pretrained checkpoints. Multi-stage large-scale training and published benchmark performance are not reproduced.
+
+## Official frozen-weight inference
+
+- [x] Public author source pinned to a full Git commit; device-only CPU patch included.
+- [x] Three author checkpoints identified by URL, size, and SHA256; no modified neural parameters.
+- [x] All 256 pre-existing test paths retained; deterministic 256-pixel center crops and original-file hashes recorded.
+- [x] Same-crop JPEG and frozen teaching-baseline measurements, separate from 64-pixel training ablations.
+- [x] Actual authors' rANS files retained; full-file/payload/estimated bitrate separated.
+- [x] Strict checkpoint loading, all-index roundtrips, and fresh-process decoder receipts retained.
+- [x] Evaluation/weight-download/plot scripts and environment requirements included; pretrained weights downloaded separately.

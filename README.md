@@ -11,7 +11,7 @@ JPEG artifact restoration and learned image compression, implemented from the su
 - Baseline K=256, lambda=0.0001: 32.31 dB PSNR, SSIM 0.9262, 1.523 complete-file BPP, with shared checkpoint bytes reported separately.
 - Both DNN and JPEG rates include full file headers. Estimated and latent-only BPP remain separate.
 - `RESULTS_SUMMARY.md` contains readable tables. `report/Project_B_Report.pdf` is an IEEE-format report, with source and figures.
-- The codec is a single-scale teaching approximation, not a complete reproduction of the published RDVQ architecture and training schedule. The report states this limitation.
+- Controlled training ablations use the single-scale teaching codec. A separate evaluation uses the complete official pretrained RDVQ architecture and authors' actual tensor-rANS coder; the authors' full training is not repeated.
 
 Repository: https://github.com/AaronEmmanuel-UofT/ECE1512-Project-B.
 
@@ -102,3 +102,31 @@ The download is about 2.1 GB and its SHA256 is verified. Use new empty destinati
 `report/figure_sources.json` maps every experimental figure to its data and plotting script, and gives the original filenames for reconstruction examples. Image numbers identify entries in the evaluation list; they are not class labels.
 
 `REPRODUCIBILITY_CHECKLIST.md` records dataset splits, image sizes, JPEG settings, random seeds, codebook settings, rate accounting, and decoding checks, as requested by the assignment. Run `python verify.py` to check metric implementations, gradients and bitstream decoding.
+
+## Official pretrained RDVQ evaluation
+
+The official evaluation uses the authors' MIT-licensed implementation at commit `a2744eedd803d9e20b55b4b0c935ec211a07d184`, not the course approximation. Source: https://github.com/CVL-UESTC/RDVQ. Author-provided weights: https://huggingface.co/CVLUESTC/RDVQ. `official_rdvq_cpu.patch` changes only three device allocations; all checkpoint parameters load strictly and remain frozen.
+
+Use Python 3.12 (at least 3.10), PyTorch 2.8.0, and a C++17 compiler (macOS Command Line Tools or a Linux compiler). The native coder compiles on its first invocation. The three weights require approximately 3.03 GB in total and are downloaded separately with SHA256 verification rather than committed to GitHub.
+
+```bash
+python -m pip install -r requirements.txt -r requirements-rdvq.txt
+python prepare_official_rdvq.py
+python evaluate_official_rdvq.py jpeg --data-root data_1um_bicubic --threads 2
+python evaluate_teaching_256.py --data-root data_1um_bicubic
+python evaluate_official_rdvq.py rdvq --checkpoint lam_0.8_tau_0.01.pt --threads 6
+python evaluate_official_rdvq.py rdvq --checkpoint lam_4.8_tau_0.1.pt --threads 6
+python evaluate_official_rdvq.py rdvq --checkpoint lam_12_tau_0.1.pt --threads 6
+```
+
+All 256 previously fixed test paths are used, center-cropped from 272 to 256 pixels. No test images select, train, or fine-tune weights. All 28 slices (336 indices) are transmitted. The 64-pixel teaching ablations remain a separate experiment. JPEG and the frozen teaching baseline are re-evaluated on the identical 256-pixel crops; compare only within the same protocol.
+
+Fresh-process decoding, shown for one checkpoint (repeat with the other two names):
+
+```bash
+python evaluate_official_rdvq.py decode --checkpoint lam_4.8_tau_0.1.pt --threads 6 --bin runs/official_rdvq/lam_4.8_tau_0.1/bitstreams/image_000.bin --reference runs/official_rdvq/lam_4.8_tau_0.1/image_0_decoded_float.npy --receipt runs/official_rdvq/lam_4.8_tau_0.1/fresh_decoder.json
+python build_official_figures.py
+python build_report.py
+```
+
+The `.npy` file is a verification reference only: it is never supplied to the decoder. Decoding uses only the stored bitstream and shared pretrained model/configuration. Results and bitstreams are in `runs/official_rdvq`. Full-file BPP includes container bytes; payload and probability-based estimates are separately recorded. Shared weights are excluded from per-image bitrate and explicitly reported as deployment cost. The three checkpoints differ in temperature as well as lambda, so their comparison is not a controlled lambda ablation. Published training and published benchmark scores are not claimed.

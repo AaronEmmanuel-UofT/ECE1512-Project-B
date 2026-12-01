@@ -1,0 +1,9 @@
+[
+  {
+    "method": "Official RDVQ lam_12_tau_0.1",
+    "images": 256,
+    "actual_bpp": 0.013873577117919922,
+    "mean_psnr": 16.78835054859519,
+    "mean_ssim": 0.35430754523258656
+  }
+]

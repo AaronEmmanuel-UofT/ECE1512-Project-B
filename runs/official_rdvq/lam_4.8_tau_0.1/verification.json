@@ -1,0 +1,20 @@
+{
+  "upstream_commit": "a2744eedd803d9e20b55b4b0c935ec211a07d184",
+  "checkpoint": {
+    "filename": "lam_4.8_tau_0.1.pt",
+    "url": "https://huggingface.co/CVLUESTC/RDVQ/resolve/main/lam_4.8_tau_0.1.pt?download=true",
+    "bytes": 1007856193,
+    "sha256": "827aaab038626bb306fc30fac37634eece418dd02bd4617f88e65d8d19e92294"
+  },
+  "strict_checkpoint_load": true,
+  "parameters": 251844675,
+  "roundtrips": 256,
+  "indices_equal_all": true,
+  "decoder_from_saved_files": true,
+  "neural_weights_modified": false,
+  "full_transfer_slices": 28,
+  "extension": "authors C++17 tensor-rANS",
+  "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]",
+  "torch": "2.8.0",
+  "threads": 6
+}

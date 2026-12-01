@@ -1,0 +1,29 @@
+\section{Official Pretrained RDVQ Evaluation}
+To evaluate the complete published architecture in addition to the course mechanism study, we run the authors' frozen pretrained RDVQ checkpoints~\cite{rdvq,rdvqcode}. This is an inference reproduction; we do not repeat the authors' staged training. We pin upstream commit \path{a2744eedd803d9e20b55b4b0c935ec211a07d184} and verify all three weight files against their recorded SHA256 hashes. A three-line compatibility patch replaces hard-coded CUDA tensor allocations with the corresponding tensor device. It changes no learned weights, layers, coding equations, or inference settings. Each checkpoint loads strictly with 251,844,675 parameters.
+
+\subsection{Architecture, protocol, and actual decoding}
+The official model has three latent scales with downsampling factors 64, 32, and 16; a shared 4,096-entry, 32-dimensional codebook; and a 12-layer, 768-dimensional masked autoregressive Transformer. A $256\times256$ image yields $4\times4$, $8\times8$, and $16\times16$ latent grids, totaling 336 integer indices. We transmit all 28 slices; no omitted-slice generation is used. The authors' top-$k$ tensor-rANS coder uses $k=1024$ and 16-bit CDF precision. The decoder reads the saved RDVQBN3 container and uses the shared model and stored dimensions. It receives no encoder activations, logits, CDFs, original pixels, or original index array.
+
+All 256 previously fixed compression-test paths are retained in their saved order. Each original $272\times272$ patch is center-cropped to $256\times256$ without resizing. SHA256 hashes identify the source files. JPEG uses these identical crops, RGB 4:4:4, and qualities 1, 2, 3, 5, 10, 15, 20, 25, 30, 50, 70, 90, and 95. PSNR and SSIM use the same definitions as earlier sections and are averaged per image. The frozen teaching baseline is additionally evaluated on these crops without retraining. This protocol is separate from the earlier $64\times64$ controlled ablations; scores from different crop sizes are not combined.
+
+Complete-file BPP counts the actual stored bytes, including the 21-byte RDVQ container overhead. Payload BPP excludes this header, and estimated BPP is the authors' probability-based rate before byte coding. The shared pretrained checkpoint (approximately 1.008 GB per operating point) is excluded from per-image BPP and is required at both endpoints. Its deployment cost is substantially larger than that of the teaching model.
+
+\begin{table}[t]\centering\scriptsize
+\caption{Official pretrained RDVQ: means over the same 256 center crops. Checkpoint names specify $\lambda/\tau$; all indices are transmitted.}\label{tab:official}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{rrrrrr}\toprule
+$\lambda/\tau$ & File BPP & Payload & Estimate & PSNR & SSIM\\\midrule
+0.8 / 0.01 & 0.0503 & 0.0477 & 0.0469 & 19.50 & 0.5268 \\
+4.8 / 0.1 & 0.0353 & 0.0327 & 0.0318 & 18.84 & 0.4852 \\
+12 / 0.1 & 0.0139 & 0.0113 & 0.0104 & 16.79 & 0.3543 \\
+\bottomrule\end{tabular}\end{table}
+
+\begin{figure*}[t]\centering\includegraphics[width=.95\textwidth]{official_rdvq_rd.png}
+\caption{Identical-image comparison on 256 center crops. Every point uses complete-file BPP. Dashed segments connect the three official checkpoints as a visual guide; both $\lambda$ and temperature differ, so this is not a controlled rate-weight ablation. The teaching point is a separate frozen model.}\label{fig:officialrd}\end{figure*}
+
+\subsection{Results and interpretation}
+The official checkpoints span 0.0139--0.0503 complete-file BPP and 16.79--19.50 dB (Table~\ref{tab:official}). JPEG Q1 yields 0.3613 BPP, 20.61 dB, and 0.5778 SSIM. The frozen teaching baseline yields 1.1787 BPP, 32.26 dB, and 0.9340 SSIM on these same crops. Figure~\ref{fig:officialrd} preserves the measured operating ranges. We do not claim a matched-rate advantage or extrapolate BD-rate across disjoint ranges. The authors' generative/perceptual objectives and their pretraining domain differ from pixel-MSE training on pathology patches; visually plausible texture can lose diagnostically relevant detail. These measurements establish the frozen model's behavior on this dataset, rather than reproducing its published benchmark scores. Checkpoint selection changes temperature as well as rate weight, so the controlled ablations remain those of the teaching model.
+Every one of the 768 official bitstreams decodes to exactly the original 336 integer indices. Additional fresh-process decoders, one per checkpoint, reproduce the saved floating-point reconstruction exactly using only the file and shared checkpoint. These checks distinguish actual decodability from an encoder-side reconstruction or an entropy-only estimate. Saved per-image measurements, streams, checkpoint manifests, and independent-decoder receipts accompany the code.
+
+\begin{figure*}[t]\centering\includegraphics[width=.98\textwidth]{official_rdvq_examples.png}
+\caption{Fixed test examples 0 and 1 from the previously recorded compression-test order: \protect\path{003121_P2.png_crop_99.png} and \protect\path{009111_BC38_R04.png_crop_189.png}. Images are the center 256 crops of those sources. Each reconstruction reports its own file BPP and PSNR; these are not equal-rate examples. All are generated by the submitted evaluation, with the source paths and hashes recorded in the protocol.}\label{fig:officialexamples}\end{figure*}

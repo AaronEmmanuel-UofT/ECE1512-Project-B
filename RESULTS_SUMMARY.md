@@ -23,4 +23,16 @@
 
 All JPEG comparisons use the same clean crops within each experiment. Complete DNN and JPEG files include their headers. Shared checkpoint/context bytes are excluded and reported separately.
 
-The codec is the supplied single-scale teaching approximation, not the full published RDVQ system. The report includes Aaron Emmanuel and George Mikhaiel as authors and uses the agreed course-provided simplified RDVQ scope. The final GitHub repository URL and presentation details remain before submission.
+The training ablations use the supplied single-scale teaching approximation. The separate official pretrained evaluation below uses the full architecture and actual authors' coder; it does not repeat published training.
+
+## Official pretrained RDVQ: identical 256 center crops
+
+| Author checkpoint | Complete BPP | PSNR | SSIM |
+|---|---:|---:|---:|
+| lam_0.8_tau_0.01.pt | 0.0503 | 19.50 | 0.5268 |
+| lam_4.8_tau_0.1.pt | 0.0353 | 18.84 | 0.4852 |
+| lam_12_tau_0.1.pt | 0.0139 | 16.79 | 0.3543 |
+
+All 768 actual saved streams recover all 336 latent indices exactly. One additional fresh-process decode per checkpoint reproduces the floating reconstruction exactly. All 28 slices are transmitted. Full-file bitrate includes 21 header bytes; each shared author checkpoint is approximately 1.008 GB and is excluded from per-image BPP. This is frozen-weight inference, without retraining.
+
+Same-crop JPEG and teaching-baseline results, plus payload/estimated rates, are recorded in `runs/official_rdvq/aggregate_summary.json`. The official models operate below the measured JPEG rate range; no matched-rate superiority or extrapolated BD-rate is claimed. These 256-pixel results must not be combined with the earlier 64-pixel training ablations.

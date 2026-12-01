@@ -10,3 +10,5 @@ runs/matplotlib-cache/
 runs/**/inputs/
 runs/user_runs/
 runs/matplotlib-cache/
+
+external/

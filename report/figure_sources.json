@@ -51,5 +51,17 @@
       "script": "dnn_compression_notebook/comparison.py",
       "example": "compression image_0"
     }
-  ]
+  ],
+  "official_evaluation": {
+    "protocol": "runs/official_rdvq/protocol.json",
+    "example_ids": "Same compression examples 0 and 1, deterministic center 256 crops; no diagnostic class IDs",
+    "script": "build_official_figures.py",
+    "assets": [
+      "report/official_rdvq_rd.png",
+      "report/official_rdvq_examples.png"
+    ],
+    "measurements": "runs/official_rdvq/*/per_image.csv",
+    "pretrained_source": "https://github.com/CVL-UESTC/RDVQ",
+    "weights": "runs/official_rdvq/checkpoint_manifest.json"
+  }
 }

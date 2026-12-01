@@ -1,0 +1,6 @@
+{
+  "fresh_process": true,
+  "checkpoint_sha256": "3390ca00b793b3cae2eb0965fdcd046f686f6efadff06e4f39af72b1e0285c21",
+  "bitstream_sha256": "68b96f39bc21b2faf04eba9d45e3d83b5279a384073ccf91ce69ef4f675da5f0",
+  "float_reconstruction_exact": true
+}

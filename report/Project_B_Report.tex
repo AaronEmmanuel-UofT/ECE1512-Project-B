@@ -3,13 +3,13 @@
 \usepackage{amsmath,amssymb,graphicx,booktabs,url}
 \usepackage[hidelinks]{hyperref}
 \urlstyle{same}
-\title{JPEG Artifact Restoration and a Teaching Study of Rate--Distortion Vector Quantization}
+\title{JPEG Artifact Restoration and Evaluation of Rate--Distortion Vector Quantization}
 \author{\IEEEauthorblockN{Aaron Emmanuel and George Mikhaiel}
 \IEEEauthorblockA{University of Toronto\\ECE1512 Project B}}
 \begin{document}
 \maketitle
 \begin{abstract}
-We implement JPEG artifact restoration and a decodable learned image compression pipeline using the supplied ECE1512 teaching code. A residual convolutional network is trained on all 12,335 training patches in a source-image-disjoint partition. On 1,653 held-out patches, it improves PSNR over JPEG by 2.04--2.44 dB at quality factors 10, 15, 20, 25, and 30. A single-scale vector-quantized codec is studied with six prespecified configurations, varying codebook size and rate weight. We distinguish estimated entropy, compressed latent payload, and complete-file bitrate, and verify reconstruction from stored integer indices. The compression study follows the course-provided simplified RDVQ implementation and distinguishes its mechanisms from the full published system.
+We implement JPEG artifact restoration and a decodable learned image compression pipeline using the supplied ECE1512 teaching code. A residual convolutional network is trained on all 12,335 training patches in a source-image-disjoint partition. On 1,653 held-out patches, it improves PSNR over JPEG by 2.04--2.44 dB at quality factors 10, 15, 20, 25, and 30. A single-scale vector-quantized codec is studied with six prespecified configurations, varying codebook size and rate weight. We distinguish estimated entropy, compressed latent payload, and complete-file bitrate, and verify reconstruction from stored integer indices. We additionally evaluate three official pretrained RDVQ checkpoints on 256 fixed test crops using actual saved bitstreams, same-image JPEG comparisons, and independent decoding. Training ablations use the teaching implementation; official-model inference uses the full published architecture.
 \end{abstract}
 \section{Introduction and Related Work}
 JPEG compression applies an $8\times8$ block discrete cosine transform, quantization, and lossless symbol coding. Coarse quantization removes information and can expose block boundaries, ringing near edges, and missing texture. A quality factor controls an encoder's quantization settings rather than specifying a fixed bitrate. Post-decoding restoration changes pixels but leaves the transmitted JPEG stream unchanged. Learned compression instead learns the representation that is stored. These two tasks answer different questions: restoration asks how much visual quality can be recovered from an existing bitstream, whereas compression asks which representation should be transmitted under a storage constraint. Their BPP values cannot be compared across our different crop protocols.
@@ -74,7 +74,7 @@ Unlike hard argmin, $p_{ik}$ provides a rate gradient to the encoder. Reconstruc
 \mathcal L_D=\mathcal L_{\rm codebook}+\mathcal L_{\rm MSE}
 +\mathcal L_{\rm LPIPS}+0.1\mathcal L_{\rm GAN}.
 \end{equation}
-Codebook loss aligns latent vectors and embeddings; MSE measures pixel fidelity, LPIPS compares perceptual features, and adversarial training encourages realistic appearance. Perceptual realism need not preserve exact source detail. Staged training freezes the codebook for joint rate--distortion fine-tuning. Our teaching model omits the multi-scale Transformer and perceptual objectives; it does not reproduce the published system or benchmark performance.
+Codebook loss aligns latent vectors and embeddings; MSE measures pixel fidelity, LPIPS compares perceptual features, and adversarial training encourages realistic appearance. Perceptual realism need not preserve exact source detail. Staged training freezes the codebook for joint rate--distortion fine-tuning. Our teaching model omits the multi-scale Transformer and perceptual objectives; its training experiments do not reproduce the published architecture or benchmark performance. The official architecture is separately evaluated with frozen author-provided weights in Section~\ref{sec:official}.
 
 \subsection{What This Study Tests}
 The reviewed methods are complete learned-compression frameworks; their transforms and probability models have different roles. Our residual CNN is a restoration model, and PSNR/SSIM are assessment metrics. We do not present established codebook-size changes, rate weighting, or context coding as new inventions. The contribution of this coursework is an implemented, decodable teaching baseline and a controlled measurement of these design choices on the declared dataset. An improvement on these crops does not establish a new state-of-the-art codec.
@@ -143,7 +143,7 @@ Figure~\ref{fig:restore25} provides a second image and an intermediate quality r
 
 \section{Learned Compression Method}
 \subsection{Course Scope and Relation to RDVQ}
-We implement the course-provided simplified RDVQ pipeline. The Project B lecture explicitly introduces a simplified rate objective, and the supplied starter defines the single-scale CNN, categorical prior, quantizer interface, and file codec~\cite{course}. The completed exercises supply the differentiable assignments and quality metrics. Table~\ref{tab:scope} distinguishes this course implementation from the published system~\cite{rdvq}.
+We implement the course-provided simplified RDVQ pipeline. The Project B lecture explicitly introduces a simplified rate objective, and the supplied starter defines the single-scale CNN, categorical prior, quantizer interface, and file codec~\cite{course}. The completed exercises supply the differentiable assignments and quality metrics. Table~\ref{tab:scope} distinguishes this course implementation from the published system~\cite{rdvq}. The latter is evaluated with official pretrained weights in Section~\ref{sec:official}; the following training and ablation descriptions concern the teaching model.
 \begin{table}[t]
 \caption{Published RDVQ and the course-provided implementation.}
 \centering\scriptsize\setlength{\tabcolsep}{3pt}
@@ -264,20 +264,51 @@ For the baseline, the estimated rate is 1.934 BPP, arithmetic payload rate is 1.
 
 A reconstruction that appears smoother is not automatically more faithful: subtle tissue detail can be removed together with compression artifacts. Higher PSNR or SSIM measures agreement under those particular metrics, not diagnostic validity. Likewise, a lower estimated rate can reflect a better prior or different assignments without guaranteeing a smaller coded file. Our interpretation therefore requires the measured file rate, both quality metrics, and aligned reconstructions together. We do not claim that artifact suppression restores ground-truth diagnostic information, that a larger K is universally preferable, or that these limited ablations isolate every cause of the observed changes.
 
+\section{Official Pretrained RDVQ Evaluation}\label{sec:official}
+To evaluate the complete published architecture in addition to the course mechanism study, we run the authors' frozen pretrained RDVQ checkpoints~\cite{rdvq,rdvqcode}. This is an inference reproduction; we do not repeat the authors' staged training. We pin upstream commit \path{a2744eedd803d9e20b55b4b0c935ec211a07d184} and verify all three weight files against their recorded SHA256 hashes. A three-line compatibility patch replaces hard-coded CUDA tensor allocations with the corresponding tensor device. It changes no learned weights, layers, coding equations, or inference settings. Each checkpoint loads strictly with 251,844,675 parameters.
+
+\subsection{Architecture, protocol, and actual decoding}
+The official model has three latent scales with downsampling factors 64, 32, and 16; a shared 4,096-entry, 32-dimensional codebook; and a 12-layer, 768-dimensional masked autoregressive Transformer. A $256\times256$ image yields $4\times4$, $8\times8$, and $16\times16$ latent grids, totaling 336 integer indices. We transmit all 28 slices; no omitted-slice generation is used. The authors' top-$k$ tensor-rANS coder uses $k=1024$ and 16-bit CDF precision. The decoder reads the saved RDVQBN3 container and uses the shared model and stored dimensions. It receives no encoder activations, logits, CDFs, original pixels, or original index array.
+
+All 256 previously fixed compression-test paths are retained in their saved order. Each original $272\times272$ patch is center-cropped to $256\times256$ without resizing. SHA256 hashes identify the source files. JPEG uses these identical crops, RGB 4:4:4, and qualities 1, 2, 3, 5, 10, 15, 20, 25, 30, 50, 70, 90, and 95. PSNR and SSIM use the same definitions as earlier sections and are averaged per image. The frozen teaching baseline is additionally evaluated on these crops without retraining. This protocol is separate from the earlier $64\times64$ controlled ablations; scores from different crop sizes are not combined.
+
+Complete-file BPP counts the actual stored bytes, including the 21-byte RDVQ container overhead. Payload BPP excludes this header, and estimated BPP is the authors' probability-based rate before byte coding. The shared pretrained checkpoint (approximately 1.008 GB per operating point) is excluded from per-image BPP and is required at both endpoints. Its deployment cost is substantially larger than that of the teaching model.
+
+\begin{table}[t]\centering\scriptsize
+\caption{Official pretrained RDVQ: means over the same 256 center crops. Checkpoint names specify $\lambda/\tau$; all indices are transmitted.}\label{tab:official}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{rrrrrr}\toprule
+$\lambda/\tau$ & File BPP & Payload & Estimate & PSNR & SSIM\\\midrule
+0.8 / 0.01 & 0.0503 & 0.0477 & 0.0469 & 19.50 & 0.5268 \\
+4.8 / 0.1 & 0.0353 & 0.0327 & 0.0318 & 18.84 & 0.4852 \\
+12 / 0.1 & 0.0139 & 0.0113 & 0.0104 & 16.79 & 0.3543 \\
+\bottomrule\end{tabular}\end{table}
+
+\begin{figure*}[t]\centering\includegraphics[width=.95\textwidth]{official_rdvq_rd.png}
+\caption{Identical-image comparison on 256 center crops. Every point uses complete-file BPP. Dashed segments connect the three official checkpoints as a visual guide; both $\lambda$ and temperature differ, so this is not a controlled rate-weight ablation. The teaching point is a separate frozen model.}\label{fig:officialrd}\end{figure*}
+
+\subsection{Results and interpretation}
+The official checkpoints span 0.0139--0.0503 complete-file BPP and 16.79--19.50 dB (Table~\ref{tab:official}). JPEG Q1 yields 0.3613 BPP, 20.61 dB, and 0.5778 SSIM. The frozen teaching baseline yields 1.1787 BPP, 32.26 dB, and 0.9340 SSIM on these same crops. Figure~\ref{fig:officialrd} preserves the measured operating ranges. We do not claim a matched-rate advantage or extrapolate BD-rate across disjoint ranges. The authors' generative/perceptual objectives and their pretraining domain differ from pixel-MSE training on pathology patches; visually plausible texture can lose diagnostically relevant detail. These measurements establish the frozen model's behavior on this dataset, rather than reproducing its published benchmark scores. Checkpoint selection changes temperature as well as rate weight, so the controlled ablations remain those of the teaching model.
+Every one of the 768 official bitstreams decodes to exactly the original 336 integer indices. Additional fresh-process decoders, one per checkpoint, reproduce the saved floating-point reconstruction exactly using only the file and shared checkpoint. These checks distinguish actual decodability from an encoder-side reconstruction or an entropy-only estimate. Saved per-image measurements, streams, checkpoint manifests, and independent-decoder receipts accompany the code.
+
+\begin{figure*}[t]\centering\includegraphics[width=.98\textwidth]{official_rdvq_examples.png}
+\caption{Fixed test examples 0 and 1 from the previously recorded compression-test order: \protect\path{003121_P2.png_crop_99.png} and \protect\path{009111_BC38_R04.png_crop_189.png}. Images are the center 256 crops of those sources. Each reconstruction reports its own file BPP and PSNR; these are not equal-rate examples. All are generated by the submitted evaluation, with the source paths and hashes recorded in the protocol.}\label{fig:officialexamples}\end{figure*}
+
 \section{Limitations and Reproducibility}
 The teaching codec omits the published RDVQ multi-scale autoregressive model and its complete training and perceptual objectives; its results must be described as a simplified mechanism study. Single-seed, limited-budget ablations cannot establish benchmark competitiveness or uncertainty. Small crops amplify file-header overhead. A factorized training prior and a separately fitted context coder can produce different estimated and measured rate trends. Full-file rates and checkpoint sizes should therefore be interpreted jointly.
 
 The accompanying code contains source-disjoint manifests, dataset checksum, configurations, seeds, selected checkpoints, training histories, independent metric checks, actual bitstreams, and plotting scripts. Restore results can be regenerated with \texttt{run\_restoration.py} and \texttt{evaluate\_restoration.py}; compression with the separate train/evaluate actions of \texttt{run\_compression.py}. The dataset source is available at \url{https://huggingface.co/datasets/LeonYe/ADPPatches}. The accompanying README explains installation and execution. Code, configurations, results, checkpoints, and auxiliary figures are available at \url{https://github.com/AaronEmmanuel-UofT/ECE1512-Project-B}. The repository is publicly accessible. Dataset images are available from the recorded public source; the download script verifies the archive checksum. The archive checksum and grouping manifest allow the original partition to be reconstructed.
 
 \section{Conclusion}
-On this held-out source-group partition, residual JPEG restoration improves PSNR and SSIM across all five required qualities without changing the input bitrate. The learned compression study demonstrates integer-codebook transmission, differentiable rate-aware training, and a measurable capacity/rate tradeoff in six controlled configurations. Complete-file measurement and successful independent decoding support the validity of the reported implementation. The limited training budget, shared-model assumption, small crops, and simplified architecture restrict the scope of those findings; they do not reproduce the complete published RDVQ system.
+On this held-out source-group partition, residual JPEG restoration improves PSNR and SSIM across all five required qualities without changing the input bitrate. The learned compression study demonstrates integer-codebook transmission, differentiable rate-aware training, and a measurable capacity/rate tradeoff in six controlled configurations. Complete-file measurement and successful independent decoding support the validity of the reported implementation. The added frozen-weight evaluation exercises the complete official architecture and real entropy coder, with exact index recovery for all 768 files. It complements the controlled teaching ablations without claiming to reproduce the authors' full training or benchmark performance. Shared-model cost, domain shift, and different operating ranges limit comparisons.
 
-\begin{thebibliography}{6}
+\begin{thebibliography}{7}
 \bibitem{balle} J. Ball\'e, V. Laparra, and E. P. Simoncelli, ``End-to-end optimized image compression,'' ICLR, 2017, arXiv:1611.01704 (2016 preprint).
 \bibitem{minnen} D. Minnen, J. Ball\'e, and G. Toderici, ``Joint autoregressive and hierarchical priors for learned image compression,'' NeurIPS, 2018, arXiv:1809.02736.
 \bibitem{elic} D. He et al., ``ELIC: Efficient learned image compression with unevenly grouped space-channel contextual adaptive coding,'' CVPR, 2022, pp. 5718--5727, arXiv:2203.10886.
 \bibitem{rdvq} S. Jiang et al., ``Differentiable vector quantization for rate-distortion optimization of generative image compression,'' CVPR, 2026, pp. 14440--14450, arXiv:2604.10546.
 \bibitem{course} L. Ye, ``ECE1512 Project B: From DNN image restoration to learned image compression,'' course lecture slides, November 2026, slides 11--13, and accompanying Project B starter code.
 \bibitem{data} L. Ye, ``ADPPatches,'' public course dataset, Hugging Face, \url{https://huggingface.co/datasets/LeonYe/ADPPatches}, accessed November 30, 2026.
+\bibitem{rdvqcode} CVL-UESTC, ``Official RDVQ source and pretrained weights,'' \url{https://github.com/CVL-UESTC/RDVQ} and \url{https://huggingface.co/CVLUESTC/RDVQ}, pinned revision recorded in the accompanying protocol.
 \end{thebibliography}
 \end{document}

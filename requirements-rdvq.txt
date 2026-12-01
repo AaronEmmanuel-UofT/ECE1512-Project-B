@@ -1,0 +1,5 @@
+# Python >=3.10; C++17 compiler required by authors tensor-rANS
+# Install the existing course requirements first.
+einops==0.8.2
+ninja==1.13.2
+compressai==1.2.8

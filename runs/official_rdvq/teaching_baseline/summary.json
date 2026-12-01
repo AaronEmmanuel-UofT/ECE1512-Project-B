@@ -1,0 +1,9 @@
+[
+  {
+    "method": "Teaching baseline frozen",
+    "images": 256,
+    "actual_bpp": 1.1786937713623047,
+    "mean_psnr": 32.25614335387945,
+    "mean_ssim": 0.9339904049411416
+  }
+]
