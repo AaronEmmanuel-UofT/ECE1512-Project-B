@@ -36,3 +36,17 @@ The training ablations use the supplied single-scale teaching approximation. The
 All 768 actual saved streams recover all 336 latent indices exactly. One additional fresh-process decode per checkpoint reproduces the floating reconstruction exactly. All 28 slices are transmitted. Full-file bitrate includes 21 header bytes; each shared author checkpoint is approximately 1.008 GB and is excluded from per-image BPP. This is frozen-weight inference, without retraining.
 
 Same-crop JPEG and teaching-baseline results, plus payload/estimated rates, are recorded in `runs/official_rdvq/aggregate_summary.json`. The official models operate below the measured JPEG rate range; no matched-rate superiority or extrapolated BD-rate is claimed. These 256-pixel results must not be combined with the earlier 64-pixel training ablations.
+
+## Controlled official-model transmitted-slice ablation
+
+One fixed author checkpoint (`lam_4.8_tau_0.1.pt`), all 256 prespecified center crops, fixed greedy completion, and unchanged entropy coder/metrics. Only transmitted-slice count changes.
+
+| Slices | Transmitted indices | Generated indices | Complete BPP | PSNR | SSIM |
+|---:|---:|---:|---:|---:|---:|
+| 12 | 80 | 256 | 0.0057 | 14.83 | 0.3341 |
+| 20 | 208 | 128 | 0.0216 | 16.92 | 0.3973 |
+| 28 | 336 | 0 | 0.0353 | 18.84 | 0.4852 |
+
+All 512 new files decode their transmitted indices exactly; omitted suffix indices are generated, not losslessly recovered. Each reduced-prefix setting additionally passes fresh-process floating reconstruction verification. The existing all-28-slice baseline is reused. Generated suffix coincidence with encoder indices is 14.1% (12 slices) and 16.9% (20 slices), demonstrating why generated detail must not be described as recovered tissue structure.
+
+The final report uses explicit single-column IEEE draft mode and includes a source-attributed architecture schematic.

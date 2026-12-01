@@ -1,0 +1,9 @@
+[
+  {
+    "method": "Official RDVQ 12 slices",
+    "images": 256,
+    "actual_bpp": 0.005725383758544922,
+    "mean_psnr": 14.828295938670635,
+    "mean_ssim": 0.33412763831438497
+  }
+]

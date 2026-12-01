@@ -1,0 +1,32 @@
+[
+  {
+    "slices": 12,
+    "images": 256,
+    "transmitted_tokens": 80,
+    "generated_tokens": 256,
+    "actual_bpp": 0.005725383758544922,
+    "mean_psnr": 14.828295938670635,
+    "mean_ssim": 0.33412763831438497,
+    "generated_match_fraction": 0.140838623046875
+  },
+  {
+    "slices": 20,
+    "images": 256,
+    "transmitted_tokens": 208,
+    "generated_tokens": 128,
+    "actual_bpp": 0.021574974060058594,
+    "mean_psnr": 16.92352569103241,
+    "mean_ssim": 0.3973080209107138,
+    "generated_match_fraction": 0.168792724609375
+  },
+  {
+    "slices": 28,
+    "images": 256,
+    "transmitted_tokens": 336,
+    "generated_tokens": 0,
+    "actual_bpp": 0.03529834747314453,
+    "mean_psnr": 18.83892012760043,
+    "mean_ssim": 0.48520745534915477,
+    "generated_match_fraction": null
+  }
+]

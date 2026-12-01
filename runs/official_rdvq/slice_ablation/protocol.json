@@ -1,0 +1,2849 @@
+{
+  "upstream_repository": "https://github.com/CVL-UESTC/RDVQ",
+  "upstream_commit": "a2744eedd803d9e20b55b4b0c935ec211a07d184",
+  "used_paths": [
+    {
+      "image": 0,
+      "source": "test/003121_P2.png_crop_99.png",
+      "source_sha256": "914b549e94aac8c9f9d83383c2f6af6f37143b5655aafa192ddc2b5834b2d64b",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 1,
+      "source": "test/009111_BC38_R04.png_crop_189.png",
+      "source_sha256": "99aad4666ddd5bb5e97c7dfac16c2997e35acf3b28a784be8bdd69b94174e428",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 2,
+      "source": "test/005261_P2.png_crop_265.png",
+      "source_sha256": "77c4a91a39e51497e49075a113facaa9090035df6f67450b5af2bb43fd62c671",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 3,
+      "source": "test/010141_P2.png_crop_296.png",
+      "source_sha256": "5889697a10780fb2f1054f8b46f91cd70126d19fbacc5e6c11c8c7d78a385b65",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 4,
+      "source": "test/000670_P36.png_crop_103.png",
+      "source_sha256": "700c66370994d46539b11af64822349b12b26b44e1b6cc90e01d44a2cfa34493",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 5,
+      "source": "test/012577_BC38_R04.png_crop_587.png",
+      "source_sha256": "c7278159679a9f18c7af030fa79d9fc0cb7da596896a81a149a5fb37c9d0cc13",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 6,
+      "source": "test/007678_124_R02.png_crop_236.png",
+      "source_sha256": "be98c3de94d219d0ec0c6f64e5b67581601229143a127e5ffb121f2f7d769950",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 7,
+      "source": "test/000379_BC38_R04.png_crop_435.png",
+      "source_sha256": "5b0c23915464b3eff20b2c1a3ef8e418811b1045911e0272a06027fe5e71caef",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 8,
+      "source": "test/011781_114.png_crop_98.png",
+      "source_sha256": "09c721c9dd18b64166cfe7bfcac0b01bf0d175064e1fdc71b5ac73012eb0731b",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 9,
+      "source": "test/010778_114.png_crop_180.png",
+      "source_sha256": "90a982b741adfc1799d68c633e3115440ccd2cdc1ac281671077a5e284e6547c",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 10,
+      "source": "test/012545_P2.png_crop_173.png",
+      "source_sha256": "77246f15788c0710b573c732c39d2f02476cb2d92b6807520440bc9ebec77ea1",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 11,
+      "source": "test/010812_P36.png_crop_39.png",
+      "source_sha256": "772ef44059b5d0afef07f38ae3ff222165a47d4595b31fb451d512b2aeea82e1",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 12,
+      "source": "test/009777_132_R02.png_crop_105.png",
+      "source_sha256": "4c53ec262e7efddb8a863e31a19e1f80ca4eba510a36060cc91d341478da0e15",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 13,
+      "source": "test/002684_124_R02.png_crop_180.png",
+      "source_sha256": "306f80c42747e62790dbd699d1cbdafdd866a6f961c5f21725b55ece21e9439d",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 14,
+      "source": "test/004933_P36.png_crop_175.png",
+      "source_sha256": "ac4e0348b64a141180c103d9ae2acba5cabca75bfd08d70e71ba8fbf58650f64",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 15,
+      "source": "test/009292_P2.png_crop_235.png",
+      "source_sha256": "442431d12784c5d23a6fed2d0d1b6400d09205be5495c0489a3f23762059055b",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 16,
+      "source": "test/001494_P36.png_crop_23.png",
+      "source_sha256": "6a461919a0e9df8a25a6ed7540666fdcf625c83ea4afa4afb960a19a71c28a2d",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 17,
+      "source": "test/000329_P36.png_crop_214.png",
+      "source_sha256": "62a5f5ae146eaa992de587a6fb1ecd69d6226baf05ef7b562fcc2b5586581b25",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 18,
+      "source": "test/005303_124_R02.png_crop_25.png",
+      "source_sha256": "931dd75f9b6441d8e63f0cfff75753bf84f5cbe25dfb9a65955a76288b516c52",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 19,
+      "source": "test/009121_124_R02.png_crop_257.png",
+      "source_sha256": "5906c77b0ac832499acf9ea49a01d8eaaafeb21a9e22c6ebef3e1b61145af99f",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 20,
+      "source": "test/000952_P36.png_crop_170.png",
+      "source_sha256": "1a9e592efa10d40ae44c68ee50cc5233cfc6b8b258fbbb7e1c7eb5d778be5bbf",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 21,
+      "source": "test/000979_BC38_R04.png_crop_249.png",
+      "source_sha256": "0084f09712849e52a4eeaada84c1f0e1a8eee97857fe82af2bae6964ea1d3ea1",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 22,
+      "source": "test/002094_114.png_crop_176.png",
+      "source_sha256": "89d230df344b03c72bdac6ce0fd419db03e3e077bcd5ac3608eede32bb8d17df",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 23,
+      "source": "test/001543_124_R02.png_crop_243.png",
+      "source_sha256": "d68b883ea561bb3a4580c0708dc7ae8c6186c1d2b18aef6d856c52243e5ef2ba",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 24,
+      "source": "test/008946_BC38_R04.png_crop_406.png",
+      "source_sha256": "b1cf499ba8a9263d61ca1397684f163b28d4d843fac6c903f30df8ff384961ff",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 25,
+      "source": "test/006296_P2.png_crop_159.png",
+      "source_sha256": "77431e0d52b0b55931c5d8e76674a8a4bc1d99435dd44fc05638f87a7d3a985c",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 26,
+      "source": "test/002891_123_R01.png_crop_37.png",
+      "source_sha256": "305088aee493f7aa7e216cefe3a59e01c0830c2bdc2eb71585a0c7d600907120",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 27,
+      "source": "test/009894_P36.png_crop_32.png",
+      "source_sha256": "d6d52ee8f01a618589d7f6ee313c9581ac8fe5e10a2dce2327066f5de0d4ba2e",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 28,
+      "source": "test/006229_P2.png_crop_220.png",
+      "source_sha256": "adaa4681e426292dc63bd98f37aa299d092b6eac03c57f635568647b2b274916",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 29,
+      "source": "test/001965_132_R02.png_crop_142.png",
+      "source_sha256": "69ab3d658369d840609f290f1f0710d66d8741aa7cc0bde833af70f90c444995",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 30,
+      "source": "test/003768_123_R01.png_crop_53.png",
+      "source_sha256": "e8201c4c17f87a6b94964f7821f0dd8e82e0b56e47566e649de1e964834ee2da",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 31,
+      "source": "test/009759_123_R01.png_crop_248.png",
+      "source_sha256": "ab606d3bdf96a43a23b3c20f703e49ff30c29e1b0ef7b50e1f209ed8049d6d7e",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 32,
+      "source": "test/008440_P2.png_crop_337.png",
+      "source_sha256": "ef68a67558cf11cfbfc6662929d22a6755c245cd95a035be92117424793ec11c",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 33,
+      "source": "test/002987_BC38_R04.png_crop_371.png",
+      "source_sha256": "4b6e6ee42283403ded2dfb66b047229cca76deab787e88474a9dcfaf9c462dae",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 34,
+      "source": "test/000472_132_R02.png_crop_92.png",
+      "source_sha256": "5768c35aff7194c70492b150b4d00cca9a6a876e720c52eeb38a050db5cfdfef",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 35,
+      "source": "test/000954_114.png_crop_81.png",
+      "source_sha256": "d8456494390eaba225c424271ccadabd652c977d65db7d3215d2f096b36c4dcc",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 36,
+      "source": "test/000784_114.png_crop_294.png",
+      "source_sha256": "420743d9766f99cc19ba723fa7ee5859a38c54a977f990da68d1635ee8cec6e8",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 37,
+      "source": "test/000255_114.png_crop_28.png",
+      "source_sha256": "1904ca603e37e49c5f55916b0355b2c41edd848cab6465a1224b1bd96e9c0155",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 38,
+      "source": "test/000699_123_R01.png_crop_34.png",
+      "source_sha256": "15d0d356af3563783557b5c8f1153da3e2a0e6f4cc369ee0ffc7bdb7472ff826",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 39,
+      "source": "test/007889_114.png_crop_206.png",
+      "source_sha256": "c4264e17d7a4dbf45d764737e612aa83257a9984c52c128e24c07bb90f3adf42",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 40,
+      "source": "test/009921_123_R01.png_crop_26.png",
+      "source_sha256": "58e52c7214d3e4dfeba59de7cb4d8e1b6a85ac72e274da9ea993d2c8e5234171",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 41,
+      "source": "test/005442_123_R01.png_crop_212.png",
+      "source_sha256": "f8cd07229c0dcfc7a96ddddb1b36bc22d5a4426cd4ba4aa8e9ecf80c3e4c94e8",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 42,
+      "source": "test/012595_P2.png_crop_248.png",
+      "source_sha256": "82b1c57b7fb4bebfd967456fe3cb097cc71023ecd923ea4be5c8bff457404f6f",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 43,
+      "source": "test/004134_114.png_crop_97.png",
+      "source_sha256": "71bb42a3a9f217941e52175ae62003b8d21d459372665251acf99c68ce37c9ab",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 44,
+      "source": "test/004853_123_R01.png_crop_283.png",
+      "source_sha256": "79ffd120b6a930f8a3bd54e25922424c57e3a79b38dae7c0f476ac14eedaa784",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 45,
+      "source": "test/010792_114.png_crop_173.png",
+      "source_sha256": "8c410c9c30d53f9291edc2f0a752fc885cc2e9b3b0d490b014a36b3ba7877b48",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 46,
+      "source": "test/000190_114.png_crop_12.png",
+      "source_sha256": "963d13d454140dee1cc18e8967ed5cdf9b70f835102e08a748290737c07bd02b",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 47,
+      "source": "test/010776_132_R02.png_crop_84.png",
+      "source_sha256": "43482bf77f2fdee355b036f90b69b48a87f7bfedd45110a5d888d949120e4403",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 48,
+      "source": "test/009003_P2.png_crop_253.png",
+      "source_sha256": "ba815244945a6b2127694f718e2d28feeb013d8310bfb945d91e8b5ca3626195",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 49,
+      "source": "test/008599_P36.png_crop_233.png",
+      "source_sha256": "33a0799cc8e52dfb508a765bab25720249d26fa236f8659ce9bd846bc1220fa6",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 50,
+      "source": "test/000204_124_R02.png_crop_129.png",
+      "source_sha256": "f22dc169bf9906c912d38b6da8d015a77e2c98f8dd7db638b4f1969a4d52a5b0",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 51,
+      "source": "test/000424_114.png_crop_47.png",
+      "source_sha256": "4b631c3439f1122b1a86552137092c74a46f7ed8082725105db21b2faf183fcd",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 52,
+      "source": "test/008085_114.png_crop_334.png",
+      "source_sha256": "5292b0f73c4aca1b6b25d8d75df77722439fa2b9f31d4bb31d3f49e003c40df2",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 53,
+      "source": "test/002838_132_R02.png_crop_75.png",
+      "source_sha256": "4a090018e9e6c7c8af63e1b025c7b3e2f37f441154fe21aaf833516627957e40",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 54,
+      "source": "test/003556_145_R01.png_crop_18.png",
+      "source_sha256": "de79ae1f76ef33892de6fc6f9d47e0a73c764f04cb9e555f459d0df28283f2a1",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 55,
+      "source": "test/000735_114.png_crop_79.png",
+      "source_sha256": "dab3eae11a674908f4f868be728449231a7f40792d26b07b59597a60de71a1e4",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 56,
+      "source": "test/003826_P2.png_crop_131.png",
+      "source_sha256": "e02d7f9230688c8ca33f1a5f97fe42d8587a2824ae57330a54bf2276e741ef8c",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 57,
+      "source": "test/005849_114.png_crop_239.png",
+      "source_sha256": "381ec3ec468e15eafdb28f6eaa03a5b4ca2cc62686c76031fa1825c99909b7d4",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 58,
+      "source": "test/002530_P2.png_crop_218.png",
+      "source_sha256": "8397c12a13dead388e8be419b8e3bde1646bde4705bdfdb6616d3bd2ec1a812b",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 59,
+      "source": "test/000632_BC38_R04.png_crop_629.png",
+      "source_sha256": "4cd69d8f96643f9bf0f4fbb52b8ec842fdabdf57ef711c9ba003c004c70beaae",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 60,
+      "source": "test/004244_BC38_R04.png_crop_203.png",
+      "source_sha256": "9365bb6363dffdd7e00be6be90761fbf0b6deae9aa6933e17f67e0dc3479fa54",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 61,
+      "source": "test/000942_BC38_R04.png_crop_64.png",
+      "source_sha256": "f0d9788785aa301118194222c79bdfc101cb5e2552d7b86f557f0162a2ad199e",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 62,
+      "source": "test/001097_114.png_crop_45.png",
+      "source_sha256": "63226758b43290a4863304c8b97e0edf7ee63041b37c6649173c9387f414b2a1",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 63,
+      "source": "test/002985_BC38_R04.png_crop_618.png",
+      "source_sha256": "430cd74d67dbae2794d472ee12144e3f71073e8ac43bc840bb5206679e9f70cd",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 64,
+      "source": "test/002690_BC38_R04.png_crop_202.png",
+      "source_sha256": "7e7bcfe32a4a88aee4f5c85a6a09ad19809de81e8b930715ec527a73fcff57ac",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 65,
+      "source": "test/001705_P2.png_crop_322.png",
+      "source_sha256": "fa0303c5b90a1c3d0836fc9b3919b8e71febcc7b390989f4ca1c950d552ff3b5",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 66,
+      "source": "test/011299_124_R02.png_crop_138.png",
+      "source_sha256": "621e9b86d1e0f0b6c778db50297ac120bbd7e41d100db03a1a0c1de0a134ba47",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 67,
+      "source": "test/002589_BC38_R04.png_crop_577.png",
+      "source_sha256": "0e5f7479652b37cae012be4a36df42f3af65f56e987728c91672d286a0232376",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 68,
+      "source": "test/002102_P2.png_crop_45.png",
+      "source_sha256": "d689992649873f9482639ed96a5d69f454cca47ffb720e6bea08374f948bd7bc",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 69,
+      "source": "test/009693_114.png_crop_209.png",
+      "source_sha256": "9898ca96859982aa524b6e987a6beabe262b554c900d17e3a170dec30fb9d718",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 70,
+      "source": "test/011388_123_R01.png_crop_449.png",
+      "source_sha256": "8ac52e14386e6010444b190a347f3fa8e31fa9d645fce3e6a2401c763c494688",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 71,
+      "source": "test/000512_P2.png_crop_299.png",
+      "source_sha256": "12b10dfc1c22f304af455a51c6a6fe6b6c11218f9de65d072f4fc5ecb5372be4",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 72,
+      "source": "test/001067_BC38_R04.png_crop_704.png",
+      "source_sha256": "5be4e0c8830175b8a7b418ecafdee931500582182ab88cbe8fda657aefad1986",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 73,
+      "source": "test/009344_124_R02.png_crop_132.png",
+      "source_sha256": "6e9ab1aa1777a40b630a78c749fb39d90a4c4e3293afe4a500536d016bbf671b",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 74,
+      "source": "test/000714_BC38_R04.png_crop_180.png",
+      "source_sha256": "e13194e9b314929b7f68647c2ca62ad255ff24484974ae609f46d9d1aca252cb",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 75,
+      "source": "test/011581_BC38_R04.png_crop_188.png",
+      "source_sha256": "7203c7f19453a6f16cd81db45d725d6d711a6c164927bc9ceec3a13342572b96",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 76,
+      "source": "test/001837_124_R02.png_crop_13.png",
+      "source_sha256": "845b091146bb275076187d4875e1ef5a99a83a50acc500899fee56efd30cc2c9",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 77,
+      "source": "test/004618_P2.png_crop_216.png",
+      "source_sha256": "e83f08edb73791d252d1c7c5983b68d28f6f67a59b79f1cb1ee4ae972bfd6e68",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 78,
+      "source": "test/001104_BC38_R04.png_crop_717.png",
+      "source_sha256": "53f6eedd9d52ea0217b23248d79582c41afc5e9efe785ce88b17371af352041c",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 79,
+      "source": "test/003863_P2.png_crop_339.png",
+      "source_sha256": "368fbfcb05e4c09a71abf8be45707ab0be79f7823982d9b88701d542b59049b0",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 80,
+      "source": "test/011740_BC38_R04.png_crop_49.png",
+      "source_sha256": "b559acde6b942be07ce32340813b980215024a2fbf3a04e6a440fafa9385d7df",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 81,
+      "source": "test/001064_124_R02.png_crop_166.png",
+      "source_sha256": "19e8e9b8109418aa0d7fea0afadd3a68bc1d291a0d8d8062c4de70789d85592f",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 82,
+      "source": "test/006558_114.png_crop_211.png",
+      "source_sha256": "845e5f4212ccd0a9723ffa2136ffa55aa66b5f686af1e78c208989b58c0f471d",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 83,
+      "source": "test/001003_P2.png_crop_152.png",
+      "source_sha256": "480b4dc1f19e3fe228ed4d02add2efcc3234a663bc39c0593d30553a563092d4",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 84,
+      "source": "test/001293_P2.png_crop_10.png",
+      "source_sha256": "4af5a2dd42caab29dd1132600338df9122a9705c2df375ececbeabf5282b4556",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 85,
+      "source": "test/000289_124_R02.png_crop_272.png",
+      "source_sha256": "71959a5abcecd3e8bf733739fb46cf0cdf9e3b280111ecae28042fca84c0a1dd",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 86,
+      "source": "test/009074_P2.png_crop_190.png",
+      "source_sha256": "d3a9f3d87e695e70dda317d32a21e8e8bce4f9449451d4059a5da588008d92cd",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 87,
+      "source": "test/004964_P2.png_crop_315.png",
+      "source_sha256": "f48a767aeb3eea176fa84eab32c9a08802e7b564e5dba358e1002d84048625d8",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 88,
+      "source": "test/003017_P2.png_crop_230.png",
+      "source_sha256": "3fbf7af356cf54f2b056a0564f8d10ac87170ce6a2dac3c1ca51c675546e3701",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 89,
+      "source": "test/006608_BC38_R04.png_crop_287.png",
+      "source_sha256": "7bd7609e1a6c535d88925f2d7b94cf07a8046f1f5c97e8ce6c9a1d6fc5ca647f",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 90,
+      "source": "test/006087_BC38_R04.png_crop_526.png",
+      "source_sha256": "03736877308a2fbc660058c27fcdce8dc6e7bdfdd94680310ec9ec16a75952cb",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 91,
+      "source": "test/000814_BC38_R04.png_crop_213.png",
+      "source_sha256": "6c7b814f943c3dd0291c10e0f6f990db0bc1e7585156bb69bc657e1dc3fa95f5",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 92,
+      "source": "test/002195_BC38_R04.png_crop_681.png",
+      "source_sha256": "4ff65f9d8f2c1db8d052bb994aedf6652445548ce31079cdd7f60b372ed47e67",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 93,
+      "source": "test/002023_P36.png_crop_198.png",
+      "source_sha256": "c2241b4d22c7b4a03b27b12e7dadff0be0e5e1d361c91aaf3b9418ae6af2a13a",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 94,
+      "source": "test/002397_P36.png_crop_77.png",
+      "source_sha256": "c51fc90cb79b7243cc75161b27c4763f3d4b743b05b8c8651794f8d9a0df6300",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 95,
+      "source": "test/010502_114.png_crop_64.png",
+      "source_sha256": "3326b77b642462e964b1fc9d1fb33e3ba1fcdc739fca1d012eaeab8eb4d18e80",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 96,
+      "source": "test/007786_123_R01.png_crop_311.png",
+      "source_sha256": "00763573260aae9dc918c3aba5cffeaa4c88d220a59ffedf2e43d7cfb61ed78e",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 97,
+      "source": "test/011357_BC38_R04.png_crop_644.png",
+      "source_sha256": "c0af61bb3c19951fa1e08a345c6b564ead1a0d03058767417087236c61e84b8e",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 98,
+      "source": "test/005567_132_R02.png_crop_34.png",
+      "source_sha256": "dcbf3b8dc5758d9844b930ca1db4cf8cba715c8219633979c5929e0f8c8ec297",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 99,
+      "source": "test/000963_132_R02.png_crop_37.png",
+      "source_sha256": "dd544b545f530de898185706fc21679bc76efdba9c481f42d3e7737b17e86e39",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 100,
+      "source": "test/011097_114.png_crop_193.png",
+      "source_sha256": "07e17325220bb38a5fe89560767793571938d1babfea0c50191d1381138a49a9",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 101,
+      "source": "test/001024_P2.png_crop_343.png",
+      "source_sha256": "93c6ccd88d56f2c5346ef4f18c5f1d2021a48c4da019f2c9aec07e1853b5af5e",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 102,
+      "source": "test/011119_092.png_crop_19.png",
+      "source_sha256": "211192391f1a86ba4f3b1c40f095b61aef2186b079896352b229c5258c09fbad",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 103,
+      "source": "test/010648_123_R01.png_crop_35.png",
+      "source_sha256": "cd12f67be29b6bdec2b92caa4b8bdc914e9c9b4b84b879fb62a534eb5714a00b",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 104,
+      "source": "test/008458_BC38_R04.png_crop_391.png",
+      "source_sha256": "20d5d8f9568c6bed4f3196fcc672faf071f7777730bf39c2f243ddf1f81c828a",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 105,
+      "source": "test/007664_P36.png_crop_250.png",
+      "source_sha256": "7f2d1f0ce0ef8e7bbf7520698c25e95725ba92521356ba89d53e1a1406ea581b",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 106,
+      "source": "test/000827_123_R01.png_crop_335.png",
+      "source_sha256": "6d5c16d8e57dbca95706e04d51e917605c0c110291b86c9460e07abfa93a706d",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 107,
+      "source": "test/008128_114.png_crop_55.png",
+      "source_sha256": "b52a62105d24499794176fd379e0bfe9aeb805b65a674c82a95f1268a39539cc",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 108,
+      "source": "test/006206_092.png_crop_97.png",
+      "source_sha256": "6bcf242d2f60b7a349165e7478b9c1d7bdc63165712d197932e7047ae07fd74e",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 109,
+      "source": "test/004466_114.png_crop_72.png",
+      "source_sha256": "223cb64932af519c97374807d352ff79f994fe6124979329aed84746d39de9b0",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 110,
+      "source": "test/000600_P36.png_crop_220.png",
+      "source_sha256": "8724cd8c1b4751ebbe6afbab36433cb4af681c2618635bf7c3336afa4b57c3bd",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 111,
+      "source": "test/008972_114.png_crop_300.png",
+      "source_sha256": "7a44eda553b40c56a2a7250883568c1f1f53bc97fae0eff5e93f496d05d1a17f",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 112,
+      "source": "test/002903_P2.png_crop_182.png",
+      "source_sha256": "bd0b57da4c536ccbc751cc161ce60f4db1b95a29397b205d7e6dd2f41b885718",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 113,
+      "source": "test/002815_P36.png_crop_180.png",
+      "source_sha256": "8adf564600b523d7e3d9fd524cccfb85c38f3465fac87b7001f91ec11c4b5260",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 114,
+      "source": "test/000281_BC38_R04.png_crop_444.png",
+      "source_sha256": "dd758db0a35bd01c1af637f2774a32d5bd6252585d83d6f4d7700779779cc73a",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 115,
+      "source": "test/009469_P2.png_crop_85.png",
+      "source_sha256": "893f01ad629d2442b65c41a4e212077c9a9d1d5963d6946d843b545b4616f586",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 116,
+      "source": "test/001267_124_R02.png_crop_15.png",
+      "source_sha256": "59dc7bb604b55770e3181acd25381f3e43b2be1fdcefafe1dcdff672a7e387d2",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 117,
+      "source": "test/003846_P2.png_crop_252.png",
+      "source_sha256": "0c70be3b10752c718645d8920ac5203d971f1e1aeef245dedb6006a93445f4db",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 118,
+      "source": "test/008584_P2.png_crop_288.png",
+      "source_sha256": "15f32044781805d31b4f20f2c3757b0f0b3de8b13ef4d93ee9593593e9c10062",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 119,
+      "source": "test/000363_114.png_crop_270.png",
+      "source_sha256": "6754bd5f61ae57cb5540d9258d0caac902bb1e252e36c63b56d01454bd9f5fa7",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 120,
+      "source": "test/001155_132_R02.png_crop_40.png",
+      "source_sha256": "5fa11e62ea087a1120ed8731314cd15f3344b43297380d273f8cfedf353fcc17",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 121,
+      "source": "test/000377_P2.png_crop_178.png",
+      "source_sha256": "7c384eda1cc6fda6d91bb170e085829225c2800c7f18daa9ca324439e9b7e417",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 122,
+      "source": "test/002975_114.png_crop_136.png",
+      "source_sha256": "2a25cfde589defb71b9e32220c02383722a1d40146939ba292811aae71a4f54f",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 123,
+      "source": "test/005470_124_R02.png_crop_12.png",
+      "source_sha256": "b15eac48fbc67f21538cd6b9e89d95ba44726186167f4002a0fb7570d8b74dbd",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 124,
+      "source": "test/006834_BC38_R04.png_crop_656.png",
+      "source_sha256": "40435ad604741b601cf805c4a8fc6136b5902ba3cee81845daa277402e8792d5",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 125,
+      "source": "test/001251_BC38_R04.png_crop_654.png",
+      "source_sha256": "29807d35c3e20d7dcd1bad4df235616448afbbbe3b359acf67328547147b7fe5",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 126,
+      "source": "test/006586_BC38_R04.png_crop_550.png",
+      "source_sha256": "84ed7c67ce2cb51273e8ff3cc25ad3ecb22ef38b0834a33d58258604d28baef0",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 127,
+      "source": "test/000947_P36.png_crop_19.png",
+      "source_sha256": "e2f152f1e8c4bf4448be6b38bb9adbeb68bb9640c58fde9421e2d889b95f68b8",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 128,
+      "source": "test/003606_BC38_R04.png_crop_409.png",
+      "source_sha256": "d6648b06dde78c71931a27ee4aed25c625e2a2c30e9019ac5122f1633d4f1d94",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 129,
+      "source": "test/003101_P2.png_crop_163.png",
+      "source_sha256": "014ad93ec94ca0c1ab454c1e8f0c51f0ebd2d57d53e0f70ee9aed06bdb3ac63a",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 130,
+      "source": "test/001147_132_R02.png_crop_132.png",
+      "source_sha256": "564a2fd24b258e3b1ca1b46b24d70bc6277953fffc287ed4d0b7f1c1d576e670",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 131,
+      "source": "test/010061_P2.png_crop_325.png",
+      "source_sha256": "b04249447f3b7a38b081c083ad8eab028d41961bba155101f169a138169e5917",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 132,
+      "source": "test/010697_P36.png_crop_144.png",
+      "source_sha256": "1512d2dd8531077893598a72322f46f6f6a0bd1c4c4e6387fd410f6cb5e14aaa",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 133,
+      "source": "test/011354_P2.png_crop_67.png",
+      "source_sha256": "ccae31bca7839f803156d58674bf611794fe51a3feaf7809b6ffdf3c7e5f573d",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 134,
+      "source": "test/001236_114.png_crop_189.png",
+      "source_sha256": "660fec7bb88a6b9637cfd6ef6a6553b957cff64abb9e66440ab63745f368ccc3",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 135,
+      "source": "test/009847_P2.png_crop_259.png",
+      "source_sha256": "884b040620170be720ff4ef7f451d3a39918b28e0cdbf031c48623d9d1869bd1",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 136,
+      "source": "test/001175_P2.png_crop_281.png",
+      "source_sha256": "ac1fa6acf7bea88507d6a21004e8187711e7de2a5aee961cd5731aabceedaee2",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 137,
+      "source": "test/005912_124_R02.png_crop_247.png",
+      "source_sha256": "f1f7c02471b6ab6127d6f6f093b401a5aa6121aa71ef8e5a0a61a1f14ce3093d",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 138,
+      "source": "test/005177_BC38_R04.png_crop_721.png",
+      "source_sha256": "0048a40c9ce2f4be56eb251fa0d7bf05dabf4a6fc2016826d714e02d9d1730bc",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 139,
+      "source": "test/000108_P36.png_crop_118.png",
+      "source_sha256": "9299fa56991cf80d88c892369851a5bcb16843563b72fbc534b3a2cfb59bf548",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 140,
+      "source": "test/008949_BC38_R04.png_crop_418.png",
+      "source_sha256": "8ddfac17734163a3666e23b21fa3be4a42a4e6e60a26b213aaf06e77c17200e1",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 141,
+      "source": "test/002229_P2.png_crop_51.png",
+      "source_sha256": "ec44983f8f2fd366b8eb90f3d0c3f2bfc5ad48afdb34a344514db3b74c8fb4e9",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 142,
+      "source": "test/012434_132_R02.png_crop_153.png",
+      "source_sha256": "b7d7e919ea4353b98def2d444005b95b13e84280c42bf3bcccedb583455ace6c",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 143,
+      "source": "test/011431_P2.png_crop_133.png",
+      "source_sha256": "a21b0d034bbf507e3123cb7ade1e81d7a07c8942f4535f4ed1dc41fbff9bc44f",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 144,
+      "source": "test/003726_132_R02.png_crop_136.png",
+      "source_sha256": "a07865aed42fd0c4f26d740d15fe8b4714a053e9d8ad520fbd72a7afb0ed870d",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 145,
+      "source": "test/001628_BC38_R04.png_crop_489.png",
+      "source_sha256": "8904da40edff5ad668aa78e8366716e31f861aaf8207854a1afe753355aa30b4",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 146,
+      "source": "test/000222_P36.png_crop_155.png",
+      "source_sha256": "be2b2e717d3170cd5f7fbb6de2fb036756513b37f257ed45d4989d5785d71a7b",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 147,
+      "source": "test/008917_114.png_crop_183.png",
+      "source_sha256": "92d40296f29af983917f25c09c8d4247868ea71a4ca03635a68dcda950175137",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 148,
+      "source": "test/002465_092.png_crop_28.png",
+      "source_sha256": "ab7c23063db008860ba2fb02a56af2f7be3a3a85d9497b920a5e049b4209c175",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 149,
+      "source": "test/010610_P36.png_crop_13.png",
+      "source_sha256": "c20d385db5c526a6657ec215952ea69717f2028a799091233395583e0b70fafb",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 150,
+      "source": "test/000992_145_R01.png_crop_34.png",
+      "source_sha256": "63011ae69732c8c7289682dda72ecd180e5ec0db7c55d5e1439aa78bcfe124e0",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 151,
+      "source": "test/005936_124_R02.png_crop_284.png",
+      "source_sha256": "8c77190d7e23fc24e727f896024d3c9a98dcd1562a6af2a09cdfc49bb4865e6b",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 152,
+      "source": "test/009383_123_R01.png_crop_424.png",
+      "source_sha256": "dc41ea6207806a5db162ac9c9994f1f3a0f0e67adc7a6f3b026758403c47dac7",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 153,
+      "source": "test/003377_P2.png_crop_237.png",
+      "source_sha256": "a03e1815a35aa8a48acfd58ca51c2a1e5c8aceffb10a98783ce000a2a10864f5",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 154,
+      "source": "test/006161_092.png_crop_0.png",
+      "source_sha256": "777ad21836fc6614c8f5c9f9dc73456cb97dc0b79defddc1ca34271c4c5bd1da",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 155,
+      "source": "test/007123_114.png_crop_245.png",
+      "source_sha256": "0123551d7a3620add610d9ff58999c4f151ceef488b0f143063504b714e37e9c",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 156,
+      "source": "test/009276_124_R02.png_crop_105.png",
+      "source_sha256": "9980d5ecea97e2744c53d0970ab733ae08d9c574ef0d6d24d16d109b5655eeca",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 157,
+      "source": "test/012349_124_R02.png_crop_33.png",
+      "source_sha256": "7d958c9d29628b6fa69eab5cb27e83e0008e0920fa796d47ea97870b4fee11ab",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 158,
+      "source": "test/005548_092.png_crop_39.png",
+      "source_sha256": "4d2bc63eea76afef3ecf38ddc85714600a614beba0aed0a943d895873834b580",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 159,
+      "source": "test/002178_124_R02.png_crop_87.png",
+      "source_sha256": "03a76484f6251a1cadcff683009d50a8dbec6ecd6cf77d0ca06480c7d149ccc3",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 160,
+      "source": "test/002926_114.png_crop_190.png",
+      "source_sha256": "9e09eaf67a1c79f75102e0249c2a38ee735bfc97f5d25e6d7b68c7603c080a49",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 161,
+      "source": "test/006105_132_R02.png_crop_96.png",
+      "source_sha256": "82b3345720edee1648b679f18534584ed466794aa42d0f2e25de321c8a703cfb",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 162,
+      "source": "test/011883_BC38_R04.png_crop_267.png",
+      "source_sha256": "2dba0e1e04b02efe22a6398f81ee52be40b9c4d576a396248dd12c9b2e28d2d7",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 163,
+      "source": "test/004996_132_R02.png_crop_138.png",
+      "source_sha256": "29cb67172aed6d47b26cee87305b12d37d89a0541349ed1dc99c133254d44b5e",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 164,
+      "source": "test/009477_P36.png_crop_251.png",
+      "source_sha256": "f13c7bff5e1b0e2aed12a18a65ee28521b7a78cdfb40f494cbc14d2ee4214b48",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 165,
+      "source": "test/005599_114.png_crop_339.png",
+      "source_sha256": "6bd1739ec3e5717da92ddfcfb34c477fb08850c438d19dbfb71ecd4ae27560d4",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 166,
+      "source": "test/006106_092.png_crop_75.png",
+      "source_sha256": "f5775ed2148e0480b5d22aebbbdcb570cb5dc6fda87befd28c53664159262503",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 167,
+      "source": "test/003363_P36.png_crop_195.png",
+      "source_sha256": "5c889388ba0c21b9ce8f07103a9f1ea718570016baa385e8daed72cddef540d5",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 168,
+      "source": "test/000595_P36.png_crop_242.png",
+      "source_sha256": "2ec20dee6133c3ea4371a22f79ced7a7651867d5d9e64452ae40f207171f5a7a",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 169,
+      "source": "test/001750_BC38_R04.png_crop_126.png",
+      "source_sha256": "d9706a875bbb6f4fe3ed917d9890fbd9526b3047e040f104fd612930c1755d73",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 170,
+      "source": "test/001717_P2.png_crop_302.png",
+      "source_sha256": "0400eb7a7eedc80b77de907689e2c5eb1dcd824f482b20056a2c378a022b0561",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 171,
+      "source": "test/000160_092.png_crop_59.png",
+      "source_sha256": "038b812646f6939deb61c23e9d5b344b256df645830b7dbd35b63ba03f4979f2",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 172,
+      "source": "test/006660_114.png_crop_327.png",
+      "source_sha256": "827a29690b719e4ed995c52a83b5d8029348ab3c10ad93e6b31458fd5278e380",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 173,
+      "source": "test/001816_P2.png_crop_241.png",
+      "source_sha256": "843420ddb64b00bcea239c98577164a1dd3f06d67bfe4ceee6de7b5b8fa57590",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 174,
+      "source": "test/001535_P2.png_crop_214.png",
+      "source_sha256": "72d309c497875f1e515db3d6078205148306c86e136ca94dd6eb4bd42674c0a7",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 175,
+      "source": "test/003127_BC38_R04.png_crop_80.png",
+      "source_sha256": "a83c5823c6c39e2b000929819608be83c3b8e93bbbdfee1f0315ae6a12f49335",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 176,
+      "source": "test/009433_P36.png_crop_270.png",
+      "source_sha256": "869c8b311749497f6c65e910b3fd30bc40971bca662f13d144c82368fe34995e",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 177,
+      "source": "test/001327_P2.png_crop_255.png",
+      "source_sha256": "dfd146a1ee097a7309b281b6a109b66093edb857ea1f0f099711fbc158fe3ea7",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 178,
+      "source": "test/003344_124_R02.png_crop_31.png",
+      "source_sha256": "1b0d457df02e9559626d9315b15cc3bb8a466bc9bd75bbffb21dd21413be026b",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 179,
+      "source": "test/003252_P36.png_crop_44.png",
+      "source_sha256": "0c316b742cef103635ae4060b6cdab3febbda03d398e3bfc5a59a061f5b7b669",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 180,
+      "source": "test/000862_BC38_R04.png_crop_139.png",
+      "source_sha256": "a631a85e268af6dd12e76e2d58b8cc51e27fab808f5eaf7cc6f1913ce54e1e75",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 181,
+      "source": "test/000818_BC38_R04.png_crop_731.png",
+      "source_sha256": "4384f8ff0c7c6c0b2e33f65341c4f1b9bfe467d15e2d2124f7bbe024e9b7614c",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 182,
+      "source": "test/000705_114.png_crop_230.png",
+      "source_sha256": "199a889c2259194aa14d6a312aee8893726db81da463f498316f4178124417f1",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 183,
+      "source": "test/000383_BC38_R04.png_crop_617.png",
+      "source_sha256": "984f61ac02606f96f690226bfc543d6b554968bfebd536b188f6532ff5c0d72c",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 184,
+      "source": "test/003635_124_R02.png_crop_144.png",
+      "source_sha256": "cc58c6c8205f206704fc8d31c22906ac8880a6694aeb5e7b74741bd4b9501499",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 185,
+      "source": "test/004501_P36.png_crop_315.png",
+      "source_sha256": "cbb4324c0d48f3849c3a8edbae17b9b3b532ab60b514b30d0f8e2b73929ca331",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 186,
+      "source": "test/008713_BC38_R04.png_crop_609.png",
+      "source_sha256": "b48ca6abcdbb750bde1611ca246a3f6f3912b4947fba9217c12eb0959534920f",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 187,
+      "source": "test/000039_114.png_crop_296.png",
+      "source_sha256": "70c0d96696ad0dfd42515a3072e25dc636b5e29419c116cb979d7f4c1be25e79",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 188,
+      "source": "test/009063_P2.png_crop_227.png",
+      "source_sha256": "b2fdc6dab562cf7e89e79e6e0cb43c7663f57329daa3583c42481ee7fedd59e5",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 189,
+      "source": "test/004760_BC38_R04.png_crop_697.png",
+      "source_sha256": "097d0cf41a7302a68a3c8e833e2710672c5ce97798238bae32b190d1fb9db117",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 190,
+      "source": "test/012085_124_R02.png_crop_167.png",
+      "source_sha256": "955210a7d00c3f1e019ed5af18f68842ebe27fd74794c38506ef3d04f0691a13",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 191,
+      "source": "test/005990_P2.png_crop_196.png",
+      "source_sha256": "0561a39ea1d0daccde6392ba2bfa669c6d95c2a2255967eac3bb1a3615c873f7",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 192,
+      "source": "test/005348_092.png_crop_15.png",
+      "source_sha256": "66b38ebec4bf5c5ae2286c4eb6c660b6d4d43d169ab19bf3dcda88dc2b03d06a",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 193,
+      "source": "test/008760_114.png_crop_140.png",
+      "source_sha256": "ecb58f6f01b921a70488d641448624109bc0c012680f8c63bad1c76255c4ddb8",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 194,
+      "source": "test/000967_114.png_crop_178.png",
+      "source_sha256": "3ff06e7b2968466c3bfbc8d44e001c9afcf19d037e956e104ef70d9263c08bb4",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 195,
+      "source": "test/000079_P36.png_crop_87.png",
+      "source_sha256": "5bf3c412cf2142cc295e5b6059a4b81a059723f3de960240231738830512a9bc",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 196,
+      "source": "test/011224_P2.png_crop_32.png",
+      "source_sha256": "ec3db6f86fd6d485059fca696ecdd91be42aa0097181e6688bf69975ad093e86",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 197,
+      "source": "test/012172_P2.png_crop_291.png",
+      "source_sha256": "e8b5930539872b172809ae521fe1254c51ba1c29f513d2eced71be28b1e30e8c",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 198,
+      "source": "test/006830_123_R01.png_crop_270.png",
+      "source_sha256": "27243b25153f2a092575947590cb657c77f32591608873453b7fd548bd838751",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 199,
+      "source": "test/012091_BC38_R04.png_crop_698.png",
+      "source_sha256": "65d5857d1595c6af6d71054a193b2c13d860be208ed0b3d9b644f26e0e543088",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 200,
+      "source": "test/005638_123_R01.png_crop_203.png",
+      "source_sha256": "51f05fb8010e700d29c8b8a412513a37f1917a49fe0c316fbd27ebe0df933808",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 201,
+      "source": "test/011052_P2.png_crop_104.png",
+      "source_sha256": "b718ae3d93916b494f87775de9a94306d049253904ddfa56102b3fd2c1e746f8",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 202,
+      "source": "test/006326_114.png_crop_194.png",
+      "source_sha256": "a76ca1ec41635fb16079bf9d8fdb724fed0d85a3bc9625eb87bc5eba4f457566",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 203,
+      "source": "test/010350_145_R01.png_crop_3.png",
+      "source_sha256": "a279b69782e5cadea10a00379ce6c0ffb5a7184b7535d04902e1ad966aa45e43",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 204,
+      "source": "test/011403_092.png_crop_77.png",
+      "source_sha256": "3b805b5999126161429e19cd3638415969c3abd5567b81461ca7d6e73897c895",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 205,
+      "source": "test/000673_P36.png_crop_285.png",
+      "source_sha256": "e95dbb988c593127169bcf3935b472902e830e22b8105dbd1d3e7cddba0e1ed5",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 206,
+      "source": "test/000640_124_R02.png_crop_93.png",
+      "source_sha256": "45e0a579532df2e6a353b96a13d46f1d47629732b71ad8d99c86605ccb2de840",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 207,
+      "source": "test/010647_P36.png_crop_127.png",
+      "source_sha256": "775fc42423ece755e780fd0af08e5cfcbc948eee0df89fd8c99ab90672a6d32f",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 208,
+      "source": "test/006598_P2.png_crop_183.png",
+      "source_sha256": "58bda4a462cc17f2123c483f79207fe64f772bd3d41215aad19d98e604ee964c",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 209,
+      "source": "test/000756_P2.png_crop_157.png",
+      "source_sha256": "47930e4f951acb2949bff37283c9fede24293a5a505d5bb2f0104b7515beb3c3",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 210,
+      "source": "test/008807_114.png_crop_37.png",
+      "source_sha256": "f7b332e5ad2b0adbc8d5b081bf540a94bf4143e525b6ef118a18c6ecae25c40f",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 211,
+      "source": "test/011283_P2.png_crop_50.png",
+      "source_sha256": "d00e6a06097a797e0871d1a890d5fb278a59d3ae8968514557bfb7d01e838ab4",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 212,
+      "source": "test/010466_P2.png_crop_353.png",
+      "source_sha256": "5f76563bb7cfbab61f0ec2ee6d6899d87425d3597e5928d616e6a197ee6e49e9",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 213,
+      "source": "test/007167_114.png_crop_75.png",
+      "source_sha256": "5ca23595a718294926f6ba9bb41a6177874cb451866b76d8cc7a8debbf3ed383",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 214,
+      "source": "test/001191_114.png_crop_262.png",
+      "source_sha256": "7d6b687dbd89c3c0fb081d17f5d939b5f5d19e3df89eccb1bb8f2f04b305b8a0",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 215,
+      "source": "test/010332_092.png_crop_87.png",
+      "source_sha256": "50f0676d39b969280c6afc00ef21e5afee7c591f7577f0bda409221d9a2a0670",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 216,
+      "source": "test/000495_BC38_R04.png_crop_408.png",
+      "source_sha256": "ea0ac35fd215d81098abcc06fe33bfbffda738e2bc99b7b5b2baeab49da0018b",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 217,
+      "source": "test/000842_P2.png_crop_300.png",
+      "source_sha256": "65bd117dd3ad5f994e5abb46d482937b7051cbf981adeccfc29536b12717d834",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 218,
+      "source": "test/001800_P36.png_crop_122.png",
+      "source_sha256": "ff73924c85bd819771ce6664001869c397fb7e5ede3370dfbc594e54546cd5b4",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 219,
+      "source": "test/000195_P2.png_crop_62.png",
+      "source_sha256": "8b9c92b6df350ccdc459de2b32759b2cb21dc14b852c25fdf7426aff54259403",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 220,
+      "source": "test/010330_114.png_crop_86.png",
+      "source_sha256": "7d771fb455be7e5b49791f1378d2f06ad6d00f0c51754085e0a380e5db7c2ae5",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 221,
+      "source": "test/001131_124_R02.png_crop_66.png",
+      "source_sha256": "3f0904b25c9b3ba683d46be65a992b18c000cc91c70cc97549ac59e8fdf02127",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 222,
+      "source": "test/000033_114.png_crop_274.png",
+      "source_sha256": "6737623a2ec4ab10ea8b64628aaf4ae0cfb60aa5e9ba3f5d8819f4604dda334c",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 223,
+      "source": "test/006828_132_R02.png_crop_62.png",
+      "source_sha256": "624be972544ad1ad17d091638300f7020ffc503460165e4473112bf7fcaa942d",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 224,
+      "source": "test/001413_145_R01.png_crop_11.png",
+      "source_sha256": "d52496d7a5ee61643aa4ed77ed9d1226524982b36549af36e6346255de5b3c8d",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 225,
+      "source": "test/002271_P2.png_crop_79.png",
+      "source_sha256": "1597a31f9e37b3e097184d0ba311030e4355c27417c7932321d775edae2d2442",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 226,
+      "source": "test/001010_145_R01.png_crop_58.png",
+      "source_sha256": "3952720d3d7db7a316140475b89f5b0eba269fc260834e6e94780263925dc85b",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 227,
+      "source": "test/011531_P36.png_crop_269.png",
+      "source_sha256": "8fe3e7ebeb2d0be209ee195533e0ef3022ce0cd42015ceea9bb17706f579c840",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 228,
+      "source": "test/007133_123_R01.png_crop_262.png",
+      "source_sha256": "fc43858f42bc66092f348e718706b029aa975350732b3e15360ecbd1db674e37",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 229,
+      "source": "test/003111_124_R02.png_crop_134.png",
+      "source_sha256": "a9ed4e66660585f44a83f76f3dcbede2201fdd307b54dbf169660362b7e49e66",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 230,
+      "source": "test/001124_P36.png_crop_310.png",
+      "source_sha256": "80329f8c899dce4ebc7f671faf643dcc9fb2e5224d6b40f2b5783020e866e6a6",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 231,
+      "source": "test/001484_P2.png_crop_166.png",
+      "source_sha256": "90edcd7b0c06fd8daf65e1b01945d46abd73cbb86b26b05fbc5c9bc3ec04c7aa",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 232,
+      "source": "test/011285_P2.png_crop_209.png",
+      "source_sha256": "082a5b69453ba446959c9ddbb33c291974b1f58a6b5d67db85e30a47a269780e",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 233,
+      "source": "test/011021_P2.png_crop_198.png",
+      "source_sha256": "44a9cc8a16ba6d170ab5e4b653a0e0e944bb0962f22155039385c19de76cef15",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 234,
+      "source": "test/000597_BC38_R04.png_crop_635.png",
+      "source_sha256": "edc8dbbf34d06abc1e850eab7b5745347c174e04fc9a4687d063d5dc7e52422c",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 235,
+      "source": "test/006578_114.png_crop_61.png",
+      "source_sha256": "d78595c25428e0ccae462566d7f72d30cf9496a55acdf5d498da63400bcf8332",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 236,
+      "source": "test/001565_145_R01.png_crop_45.png",
+      "source_sha256": "1943774a33fd6a501ae0c4b5d220ec474d9145c72f35eb631611605381de2650",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 237,
+      "source": "test/000175_114.png_crop_199.png",
+      "source_sha256": "ae24759864a08ed2591ad9fa7ce43acec953bcf4dce4ce7a2114f5bc63e8418f",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 238,
+      "source": "test/001515_P36.png_crop_102.png",
+      "source_sha256": "909611509f7dbe354cb6aed7262ddd2d20ffb302de4fd340df60b0aba89e290c",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 239,
+      "source": "test/006731_124_R02.png_crop_111.png",
+      "source_sha256": "3ff3ba0b4f9ccf03ecdddd0178b353b505b02cd6baef71836297f49dbe331629",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 240,
+      "source": "test/002334_P36.png_crop_135.png",
+      "source_sha256": "035e02ed72be67e2d4329736987f9931f5607ab75d13f4da35b6cdc991e73730",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 241,
+      "source": "test/001401_P36.png_crop_231.png",
+      "source_sha256": "d29ca66ec5ca8bc3dbb3b3154d5989a8cd8c16f46b93cc6b48349199b2517fd4",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 242,
+      "source": "test/010071_132_R02.png_crop_21.png",
+      "source_sha256": "4602157b7842fa7ad0d523cb6b771456ff0f32f0d9c7b36232e6589729fe8dfb",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 243,
+      "source": "test/001263_P36.png_crop_205.png",
+      "source_sha256": "7c264b4e2ee670a22868ae7cb87bca09baa8d0392c46b98eb5e3170681557c7e",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 244,
+      "source": "test/005864_124_R02.png_crop_179.png",
+      "source_sha256": "7e11f60fa8b6306d7b4172c30091b46a47efb1c45815d33805229c7c4886e9ab",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 245,
+      "source": "test/007322_114.png_crop_145.png",
+      "source_sha256": "e062851eae6107f3300049520f26863ece8099f95c6d9a2e63b33b8fe923933a",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 246,
+      "source": "test/006187_114.png_crop_133.png",
+      "source_sha256": "0c5009abcff0a2d5216e629bad5c38358011029d7e0836f3c1fb71c63d66c4b3",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 247,
+      "source": "test/010172_BC38_R04.png_crop_326.png",
+      "source_sha256": "2162101c41eaf72dc57e4d5fd59a4187f1e6a32096d56f272658217472303822",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 248,
+      "source": "test/009758_114.png_crop_220.png",
+      "source_sha256": "6f198cf372846c24a77030afc52d73c3d6b3e078de9d9248e8e482724a32eaff",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 249,
+      "source": "test/001621_132_R02.png_crop_63.png",
+      "source_sha256": "97ed9eb5762b9d7f84375ff031cf20f0b608bb08a66b077b73f57fb609a5c2c0",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 250,
+      "source": "test/007388_132_R02.png_crop_11.png",
+      "source_sha256": "b031df9da529c260daac98902eddd20fab9fe60b5fa87bda83a89126a7cc0889",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 251,
+      "source": "test/000151_P2.png_crop_117.png",
+      "source_sha256": "a518fca2b6a561393526ce7c1d9c6a0a305a571b921ed7b0846332bbac0781ea",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 252,
+      "source": "test/000150_123_R01.png_crop_134.png",
+      "source_sha256": "6765955ed81b78afba0b2785b53f47bc5617ef5920c7688e76625f6a3183fcd3",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 253,
+      "source": "test/000307_114.png_crop_332.png",
+      "source_sha256": "234c0f2b69ea0eed3fadd0156f3ca5b3e76ce64fe1443f083475b137fe4722df",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 254,
+      "source": "test/010819_114.png_crop_235.png",
+      "source_sha256": "c04c7d214a15502e277b9efdb82b418074b74c3ee2749ae62033c209a6d2b0b2",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "image": 255,
+      "source": "test/001431_123_R01.png_crop_285.png",
+      "source_sha256": "0e1cb33164789ad035d7f09b5d5db7d88249832a0bf9c25d7817cf9c4b70f632",
+      "crop": {
+        "left": 8,
+        "top": 8,
+        "width": 256,
+        "height": 256
+      }
+    }
+  ],
+  "checkpoint": {
+    "filename": "lam_4.8_tau_0.1.pt",
+    "url": "https://huggingface.co/CVLUESTC/RDVQ/resolve/main/lam_4.8_tau_0.1.pt?download=true",
+    "bytes": 1007856193,
+    "sha256": "827aaab038626bb306fc30fac37634eece418dd02bd4617f88e65d8d19e92294"
+  },
+  "variable": "Number of transmitted autoregressive slices",
+  "slices": [
+    12,
+    20,
+    28
+  ],
+  "baseline": "runs/official_rdvq/lam_4.8_tau_0.1",
+  "evaluation": {
+    "images": 256,
+    "crop": "same deterministic 256x256 center crop as official evaluation",
+    "weights": "frozen; no training or fine-tuning",
+    "cdf_precision": 16,
+    "topk": 1024,
+    "decoder_suffix": "authors decoder with sample_logits=False (greedy argmax), temperature=1, top_k=-1, top_p=1",
+    "seed": 1512,
+    "threads": 6,
+    "transmitted_validation": "Exact equality checked only at transmitted prefix positions",
+    "generated_validation": "Omitted suffix generated locally, never claimed recovered; equality with original suffix measured as a diagnostic",
+    "full_baseline": "Previously measured all-28-slice result reused; suffix-generation setting has no effect when no slices are omitted",
+    "rate": "complete actual file bytes; shared checkpoint excluded and reported"
+  }
+}

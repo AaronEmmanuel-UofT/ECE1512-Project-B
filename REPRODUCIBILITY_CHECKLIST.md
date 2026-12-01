@@ -31,3 +31,11 @@ The controlled teaching study uses a simplified architecture. A separate frozen-
 - [x] Actual authors' rANS files retained; full-file/payload/estimated bitrate separated.
 - [x] Strict checkpoint loading, all-index roundtrips, and fresh-process decoder receipts retained.
 - [x] Evaluation/weight-download/plot scripts and environment requirements included; pretrained weights downloaded separately.
+
+## Controlled official-model transmission ablation
+
+- [x] Fixed checkpoint, all 256 prespecified images, crop protocol, metrics, coder settings, and greedy completion policy.
+- [x] Only transmitted-slice count varies (12, 20, 28); all-28 baseline reused without retraining.
+- [x] Exact transmitted-index checks separated from generated suffix coincidence; full file sizes counted.
+- [x] Fresh-process reconstruction checks for both reduced-prefix settings.
+- [x] Source-attributed original architecture schematic and regeneration script included.

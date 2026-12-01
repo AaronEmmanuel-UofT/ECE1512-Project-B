@@ -1,0 +1,12 @@
+{
+  "images": 256,
+  "strict_frozen_load": true,
+  "checkpoint_sha256": "827aaab038626bb306fc30fac37634eece418dd02bd4617f88e65d8d19e92294",
+  "transmitted_slices": 20,
+  "transmitted_tokens": 208,
+  "generated_tokens": 128,
+  "all_transmitted_indices_exact": true,
+  "generated_indices_not_claimed_recovered": true,
+  "decoder_suffix": "greedy argmax",
+  "threads": 6
+}

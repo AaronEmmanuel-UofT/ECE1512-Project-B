@@ -197,7 +197,7 @@ def load_official(args, entry, api):
     return model, ar, codebook, padding_token, parameters
 
 
-def decode_bin(path, model, ar, codebook, padding_token, api):
+def decode_bin(path, model, ar, codebook, padding_token, api, *, sample_logits=True):
     """Decode using only stored bytes, shared model/config, and header dimensions."""
     meta = api["read_rdvq_bin"](path)
     h, w = meta["original_shape"]
@@ -232,17 +232,20 @@ def decode_bin(path, model, ar, codebook, padding_token, api):
         temperature=1.0,
         top_k=-1,
         top_p=1.0,
-        sample_logits=True,
+        sample_logits=sample_logits,
     )
     entropy_seconds = time.perf_counter() - t
-    assert count == 336
+    assert 0 <= count <= 336
+    if meta["transfer_slices"] == 28:
+        assert count == 336
+    meta["decoded_transmitted_tokens"] = count
     t = time.perf_counter()
     features = api["restore_indices_to_multiscale_features"](
         model,
         indices,
         layout,
         codebook=codebook,
-        transfer_slices=28,
+        transfer_slices=meta["transfer_slices"],
         zero_padding=False,
         image_hw=(h, w),
         patch_batch=1,

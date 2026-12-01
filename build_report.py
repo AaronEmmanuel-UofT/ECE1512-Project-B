@@ -42,7 +42,7 @@ def build():
     nearest = min(jpeg, key=lambda r:abs(r['actual_bpp']-base['actual_bpp']))
     jpeg_rows = '\n'.join(f"{tex(r['method'])} & {r['actual_bpp']:.3f} & {r['mean_psnr']:.2f} & {r['mean_ssim']:.4f} " + r'\\' for r in jpeg)
     base_summary = json.loads((study/base['run']/'test_comparison/summary.json').read_text())
-    content = r'''\documentclass[conference]{IEEEtran}
+    content = r'''\documentclass[10pt,conference,onecolumn,draftclsnofoot,letterpaper]{IEEEtran}
 \usepackage{fontspec}\setmainfont{Times New Roman}\setmonofont{Courier New}
 \usepackage{amsmath,amssymb,graphicx,booktabs,url}
 \usepackage[hidelinks]{hyperref}
@@ -52,8 +52,9 @@ def build():
 \IEEEauthorblockA{University of Toronto\\ECE1512 Project B}}
 \begin{document}
 \maketitle
+\pagestyle{plain}\thispagestyle{plain}
 \begin{abstract}
-We implement JPEG artifact restoration and a decodable learned image compression pipeline using the supplied ECE1512 teaching code. A residual convolutional network is trained on all 12,335 training patches in a source-image-disjoint partition. On 1,653 held-out patches, it improves PSNR over JPEG by @@GAINRANGE@@ dB at quality factors 10, 15, 20, 25, and 30. A single-scale vector-quantized codec is studied with six prespecified configurations, varying codebook size and rate weight. We distinguish estimated entropy, compressed latent payload, and complete-file bitrate, and verify reconstruction from stored integer indices. We additionally evaluate three official pretrained RDVQ checkpoints on 256 fixed test crops using actual saved bitstreams, same-image JPEG comparisons, and independent decoding. Training ablations use the teaching implementation; official-model inference uses the full published architecture.
+We implement JPEG artifact restoration and a decodable learned image compression pipeline using the supplied ECE1512 teaching code. A residual convolutional network is trained on all 12,335 training patches in a source-image-disjoint partition. On 1,653 held-out patches, it improves PSNR over JPEG by @@GAINRANGE@@ dB at quality factors 10, 15, 20, 25, and 30. A single-scale vector-quantized codec is studied with six prespecified configurations, varying codebook size and rate weight. We distinguish estimated entropy, compressed latent payload, and complete-file bitrate, and verify reconstruction from stored integer indices. We additionally evaluate three official pretrained RDVQ checkpoints on 256 fixed test crops using actual saved bitstreams, same-image JPEG comparisons, and independent decoding. Training ablations use the teaching implementation; official-model inference uses the full released architecture. A controlled prefix-transmission experiment holds the official checkpoint fixed and distinguishes exact transmitted-index recovery from generated suffixes.
 \end{abstract}
 \section{Introduction and Related Work}
 JPEG compression applies an $8\times8$ block discrete cosine transform, quantization, and lossless symbol coding. Coarse quantization removes information and can expose block boundaries, ringing near edges, and missing texture. A quality factor controls an encoder's quantization settings rather than specifying a fixed bitrate. Post-decoding restoration changes pixels but leaves the transmitted JPEG stream unchanged. Learned compression instead learns the representation that is stored. These two tasks answer different questions: restoration asks how much visual quality can be recovered from an existing bitstream, whereas compression asks which representation should be transmitted under a storage constraint. Their BPP values cannot be compared across our different crop protocols.
@@ -166,17 +167,17 @@ Q & BPP & JPEG PSNR & CNN PSNR & JPEG SSIM & CNN SSIM\\\midrule
 \label{tab:restore}
 \end{table}
 \begin{figure}[t]
-\centering\includegraphics[width=\columnwidth]{../runs/restoration_full/test_evaluation/quality_curves.png}
+\centering\includegraphics[width=.57\columnwidth]{../runs/restoration_full/test_evaluation/quality_curves.png}
 \caption{Held-out restoration results at the required JPEG quality factors.}
 \end{figure}
 \begin{figure}[t]
-\centering\includegraphics[width=\columnwidth]{../runs/restoration_full/test_evaluation/examples/comparison_000_q10.png}
+\centering\includegraphics[width=.57\columnwidth]{../runs/restoration_full/test_evaluation/examples/comparison_000_q10.png}
 \caption{A fixed test example at Q10: original, JPEG, and CNN reconstruction, with aligned center detail. Source: our held-out ADPPatches evaluation; exact patch in Table~\ref{tab:examples}.}\label{fig:restore10}
 \end{figure}
 The test gains range from @@GAINRANGE@@ dB. The gain is 2.42 dB at Q10 and 2.04 dB at Q30, while unseen qualities Q15 and Q25 gain 2.44 and 2.19 dB. This demonstrates interpolation across the trained degradation levels on this dataset. Figure~\ref{fig:restore10} shows reduced block boundaries and smoother transitions after restoration, although some fine texture remains softer than the original. The residual network can learn contextual corrections to quantization errors but cannot uniquely recover information discarded by JPEG. Aggregate SSIM and representative examples should therefore be considered together. This experiment does not establish generalization beyond this dataset or provide uncertainty across random seeds.
 
 \begin{figure}[t]
-\centering\includegraphics[width=\columnwidth]{../runs/restoration_full/test_evaluation/examples/comparison_001_q25.png}
+\centering\includegraphics[width=.57\columnwidth]{../runs/restoration_full/test_evaluation/examples/comparison_001_q25.png}
 \caption{A second fixed test patch at unseen quality Q25, with the same original/JPEG/CNN ordering and aligned detail. Source: our evaluation; exact patch in Table~\ref{tab:examples}.}\label{fig:restore25}
 \end{figure}
 Figure~\ref{fig:restore25} provides a second image and an intermediate quality rather than selecting only the most severe compression case. At Q25, the aggregate SSIM increases from 0.8646 to 0.9081; at Q10 it increases from 0.7807 to 0.8478. These changes are consistent with the PSNR improvements, but neither scalar metric guarantees preservation of every narrow structure. The qualitative panels should be inspected for softened boundaries and lost local variation as well as suppression of JPEG artifacts. Only the transmitted JPEG bytes define the reported BPP: the restoration network is shared processing at the receiver and does not retroactively reduce that file size.
@@ -252,7 +253,7 @@ K & $\lambda$ & Full BPP & Latent BPP & PSNR & SSIM\\\midrule
 \caption{Complete-file rate--distortion comparisons, zoomed to the learned operating region; the full JPEG curve is included in the results package. Marker annotations identify K or the rate weight. The lines connect measured configurations; they are not proofs of a continuous operating curve.}
 \end{figure*}
 \begin{figure}[t]
-\centering\includegraphics[width=\columnwidth]{../runs/compression_study/k256_lambda0.0001/test_comparison/decoded_image_comparison.png}
+\centering\includegraphics[width=.57\columnwidth]{../runs/compression_study/k256_lambda0.0001/test_comparison/decoded_image_comparison.png}
 \caption{Reconstruction from a saved compressed file. JPEG Q10 is a qualitative reference at its own rate, not a matched-bitrate comparison.}
 \end{figure}
 The baseline yields 32.31 dB, SSIM 0.9262, and 1.523 complete-file BPP. The closest measured JPEG point is JPEG Q1 at 1.510 BPP and 20.78 dB. These rates differ, so this nearest point alone does not establish superiority at equal rate. The complete JPEG curve is provided, and estimated entropy must not be substituted for actual file size.
@@ -305,7 +306,7 @@ The teaching codec omits the published RDVQ multi-scale autoregressive model and
 The accompanying code contains source-disjoint manifests, dataset checksum, configurations, seeds, selected checkpoints, training histories, independent metric checks, actual bitstreams, and plotting scripts. Restore results can be regenerated with \texttt{run\_restoration.py} and \texttt{evaluate\_restoration.py}; compression with the separate train/evaluate actions of \texttt{run\_compression.py}. The dataset source is available at \url{https://huggingface.co/datasets/LeonYe/ADPPatches}. The accompanying README explains installation and execution. Code, configurations, results, checkpoints, and auxiliary figures are available at \url{https://github.com/AaronEmmanuel-UofT/ECE1512-Project-B}. The repository is publicly accessible. Dataset images are available from the recorded public source; the download script verifies the archive checksum. The archive checksum and grouping manifest allow the original partition to be reconstructed.
 
 \section{Conclusion}
-On this held-out source-group partition, residual JPEG restoration improves PSNR and SSIM across all five required qualities without changing the input bitrate. The learned compression study demonstrates integer-codebook transmission, differentiable rate-aware training, and a measurable capacity/rate tradeoff in six controlled configurations. Complete-file measurement and successful independent decoding support the validity of the reported implementation. The added frozen-weight evaluation exercises the complete official architecture and real entropy coder, with exact index recovery for all 768 files. It complements the controlled teaching ablations without claiming to reproduce the authors' full training or benchmark performance. Shared-model cost, domain shift, and different operating ranges limit comparisons.
+On this held-out source-group partition, residual JPEG restoration improves PSNR and SSIM across all five required qualities without changing the input bitrate. The learned compression study demonstrates integer-codebook transmission, differentiable rate-aware training, and a measurable capacity/rate tradeoff in six controlled configurations. Complete-file measurement and successful independent decoding support the validity of the reported implementation. The added frozen-weight evaluation exercises the official released architecture and real entropy coder, with exact index recovery for all 768 full-transmission files. A controlled 12/20/28-slice experiment additionally measures the cost of replacing transmitted detail with generated indices. It complements the controlled teaching ablations without claiming to reproduce the authors' full training or benchmark performance. Shared-model cost, domain shift, and different operating ranges limit comparisons.
 
 \begin{thebibliography}{6}
 \bibitem{balle} J. Ball\'e, V. Laparra, and E. P. Simoncelli, ``End-to-end optimized image compression,'' ICLR, 2017, arXiv:1611.01704 (2016 preprint).
@@ -317,8 +318,12 @@ On this held-out source-group partition, residual JPEG restoration improves PSNR
 \end{thebibliography}
 \end{document}
 '''
+    from build_rdvq_architecture import build as build_architecture
+    build_architecture()
     from build_official_figures import build as build_official
     official = build_official().replace(r'\section{Official Pretrained RDVQ Evaluation}', r'\section{Official Pretrained RDVQ Evaluation}\label{sec:official}')
+    from build_slice_figures import build as build_slices
+    official += build_slices()
     content = content.replace(r'\section{Limitations and Reproducibility}', official + r'\section{Limitations and Reproducibility}')
     content = content.replace(r'\begin{thebibliography}{6}', r'\begin{thebibliography}{7}').replace(r'\end{thebibliography}', r"\bibitem{rdvqcode} CVL-UESTC, ``Official RDVQ source and pretrained weights,'' \url{https://github.com/CVL-UESTC/RDVQ} and \url{https://huggingface.co/CVLUESTC/RDVQ}, pinned revision recorded in the accompanying protocol." + '\n' + r'\end{thebibliography}')
     # Describe measured endpoints without assuming the ablation is monotonic.

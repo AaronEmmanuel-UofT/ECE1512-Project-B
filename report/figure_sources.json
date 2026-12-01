@@ -63,5 +63,26 @@
     "measurements": "runs/official_rdvq/*/per_image.csv",
     "pretrained_source": "https://github.com/CVL-UESTC/RDVQ",
     "weights": "runs/official_rdvq/checkpoint_manifest.json"
+  },
+  "official_architecture": {
+    "assets": [
+      "report/rdvq_architecture.pdf",
+      "report/rdvq_architecture.png"
+    ],
+    "script": "build_rdvq_architecture.py",
+    "type": "Original schematic redrawn for this report, not copied paper artwork",
+    "paper": "Jiang et al., arXiv:2604.10546, Fig. 2 and Section 3",
+    "implementation": "CVL-UESTC/RDVQ at a2744eedd803d9e20b55b4b0c935ec211a07d184; vq_model.py, autoencoder.py, ar_predictor.py, codec/real/causal_pipeline.py",
+    "configuration_note": "Released default enc_residual=False; optional paper settings are not silently assumed"
+  },
+  "official_slice_ablation": {
+    "assets": [
+      "report/official_slice_rd.png",
+      "report/official_slice_examples.png"
+    ],
+    "script": "build_slice_figures.py",
+    "protocol": "runs/official_rdvq/slice_ablation/protocol.json",
+    "measurements": "runs/official_rdvq/slice_ablation/slices_*/per_image.csv and the saved 28-slice baseline",
+    "examples": "Fixed compression test positions 0 and 1; same paths as other compression examples"
   }
 }

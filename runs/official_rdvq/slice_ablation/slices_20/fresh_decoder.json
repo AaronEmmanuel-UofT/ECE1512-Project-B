@@ -1,0 +1,7 @@
+{
+  "fresh_process": true,
+  "bitstream_sha256": "b38a13f40258d948c8693d24d6ad83a2affa0af75cb0a26a6a925f5d920a0f1c",
+  "float_reconstruction_exact": true,
+  "decoder_suffix": "greedy argmax",
+  "shared_checkpoint": "827aaab038626bb306fc30fac37634eece418dd02bd4617f88e65d8d19e92294"
+}
