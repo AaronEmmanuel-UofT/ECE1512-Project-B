@@ -49,4 +49,4 @@ One fixed author checkpoint (`lam_4.8_tau_0.1.pt`), all 256 prespecified center 
 
 All 512 new files decode their transmitted indices exactly; omitted suffix indices are generated, not losslessly recovered. Each reduced-prefix setting additionally passes fresh-process floating reconstruction verification. The existing all-28-slice baseline is reused. Generated suffix coincidence with encoder indices is 14.1% (12 slices) and 16.9% (20 slices), demonstrating why generated detail must not be described as recovered tissue structure.
 
-The final report uses explicit single-column IEEE draft mode and includes a source-attributed architecture schematic.
+The final report uses IEEE double-column conference style, with the body starting at the abstract and includes a source-attributed architecture schematic.

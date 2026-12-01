@@ -14,7 +14,7 @@ Sending all 28 rather than 12 slices changes mean file BPP from 0.0057 to 0.0353
 
 For every new file, decoded transmitted indices match the encoder exactly: 80 indices per image at 12 slices and 208 at 20 slices. The remaining 256 or 128 indices are generated from decoder-side context, not recovered from bytes. Across images, only 14.1\% and 16.9\% of generated suffix indices happen to equal their original encoder indices. Exact prefix recovery therefore does not imply exact full-latent recovery or preservation of tissue details. Both reduced-prefix settings pass an additional fresh-process floating-reconstruction check.
 
-\begin{figure}[t]\centering\includegraphics[width=.86\linewidth]{official_slice_rd.png}
-\caption{Official-model controlled ablation: one frozen checkpoint, identical images, and fixed greedy completion; only transmitted-slice count changes. Points use actual file sizes.}\label{fig:slicerd}\end{figure}
-\begin{figure}[t]\centering\includegraphics[width=.90\linewidth]{official_slice_examples.png}
-\caption{Same fixed examples 0 and 1 as Fig.~\ref{fig:officialexamples}, at 12, 20, and 28 transmitted slices. Each panel reports its own rate and fidelity. Missing indices are generated, so plausible cell-like texture is not evidence of accurate recovery. These are our decoded files, not figures from the original paper.}\label{fig:sliceexamples}\end{figure}
+\begin{figure*}[t]\centering\includegraphics[width=.90\textwidth]{official_slice_rd.png}
+\caption{Official-model controlled ablation: one frozen checkpoint, identical images, and fixed greedy completion; only transmitted-slice count changes. Points use actual file sizes.}\label{fig:slicerd}\end{figure*}
+\begin{figure*}[t]\centering\includegraphics[width=.94\textwidth]{official_slice_examples.png}
+\caption{Same fixed examples 0 and 1 as Fig.~\ref{fig:officialexamples}, at 12, 20, and 28 transmitted slices. Each panel reports its own rate and fidelity. Missing indices are generated, so plausible cell-like texture is not evidence of accurate recovery. These are our decoded files, not figures from the original paper.}\label{fig:sliceexamples}\end{figure*}

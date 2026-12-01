@@ -119,9 +119,9 @@ The training distinction is crucial: hard lookup preserves the deployed codeword
 
 Relative to Ball\'e's factorized scalar prior, RDVQ quantizes vectors and predicts categorical code indices. Minnen's hyperprior and causal spatial model improve conditional coding of scalar latents; RDVQ conditions multiscale index slices with a masked Transformer. ELIC accelerates scalar-latent decoding through grouped channel/spatial context; RDVQ uses a coarse-to-fine token order and also supports prefix-based index completion. Its central contribution is the differentiable rate-to-encoder connection for VQ, coupled with this entropy model, rather than codebook lookup alone~\cite{balle,minnen,elic,rdvq}.
 
-\begin{figure}[t]\centering\includegraphics[width=.94\linewidth]{rdvq_architecture.pdf}
+\begin{figure*}[t]\centering\includegraphics[width=.94\textwidth]{rdvq_architecture.pdf}
 \caption{RDVQ signal flow, redrawn for this report from Jiang et al., Fig.~2 and Sec.~3~\cite{rdvq}, with implementation details checked against the pinned official code~\cite{rdvqcode}. The dashed path is training-only. The lower path either recovers all indices (28 slices) or decodes a prefix and generates omitted indices; generated suffixes are not losslessly recovered.}\label{fig:rdvqarchitecture}
-\end{figure}
+\end{figure*}
 
 \subsection{Architecture, protocol, and actual decoding}
 The official model has three latent scales with downsampling factors 64, 32, and 16; a shared 4,096-entry, 32-dimensional codebook; and a 12-layer, 768-dimensional masked autoregressive Transformer. A $256\times256$ image yields $4\times4$, $8\times8$, and $16\times16$ latent grids, totaling 336 integer indices. The primary three-checkpoint comparison transmits all 28 slices; no omitted-slice generation is used in that comparison. The authors' top-$k$ tensor-rANS coder uses $k=1024$ and 16-bit CDF precision. The decoder reads the saved RDVQBN3 container and uses the shared model and stored dimensions. It receives no encoder activations, logits, CDFs, original pixels, or original index array.

@@ -103,10 +103,10 @@ Slices & Sent & Generated & File BPP & PSNR & SSIM\\\midrule
 
 For every new file, decoded transmitted indices match the encoder exactly: 80 indices per image at 12 slices and 208 at 20 slices. The remaining 256 or 128 indices are generated from decoder-side context, not recovered from bytes. Across images, only @@MATCH12@@\% and @@MATCH20@@\% of generated suffix indices happen to equal their original encoder indices. Exact prefix recovery therefore does not imply exact full-latent recovery or preservation of tissue details. Both reduced-prefix settings pass an additional fresh-process floating-reconstruction check.
 
-\begin{figure}[t]\centering\includegraphics[width=.86\linewidth]{official_slice_rd.png}
-\caption{Official-model controlled ablation: one frozen checkpoint, identical images, and fixed greedy completion; only transmitted-slice count changes. Points use actual file sizes.}\label{fig:slicerd}\end{figure}
-\begin{figure}[t]\centering\includegraphics[width=.90\linewidth]{official_slice_examples.png}
-\caption{Same fixed examples 0 and 1 as Fig.~\ref{fig:officialexamples}, at 12, 20, and 28 transmitted slices. Each panel reports its own rate and fidelity. Missing indices are generated, so plausible cell-like texture is not evidence of accurate recovery. These are our decoded files, not figures from the original paper.}\label{fig:sliceexamples}\end{figure}
+\begin{figure*}[t]\centering\includegraphics[width=.90\textwidth]{official_slice_rd.png}
+\caption{Official-model controlled ablation: one frozen checkpoint, identical images, and fixed greedy completion; only transmitted-slice count changes. Points use actual file sizes.}\label{fig:slicerd}\end{figure*}
+\begin{figure*}[t]\centering\includegraphics[width=.94\textwidth]{official_slice_examples.png}
+\caption{Same fixed examples 0 and 1 as Fig.~\ref{fig:officialexamples}, at 12, 20, and 28 transmitted slices. Each panel reports its own rate and fidelity. Missing indices are generated, so plausible cell-like texture is not evidence of accurate recovery. These are our decoded files, not figures from the original paper.}\label{fig:sliceexamples}\end{figure*}
 """
     a, c = summary[0], summary[-1]
     discussion = f"Sending all 28 rather than 12 slices changes mean file BPP from {a['actual_bpp']:.4f} to {c['actual_bpp']:.4f}, PSNR from {a['mean_psnr']:.2f} to {c['mean_psnr']:.2f} dB, and SSIM from {a['mean_ssim']:.4f} to {c['mean_ssim']:.4f} (Table~\\ref{{tab:slices}}). Figure~\\ref{{fig:slicerd}} retains the intermediate point; Fig.~\\ref{{fig:sliceexamples}} shows the corresponding reconstructions. This isolates test-time transmission control from checkpoint training. Lower-rate generation can alter structures rather than merely smooth them, and lower bitrate alone is not evidence of better pathology fidelity. The 21-byte header alone contributes 0.00256 BPP, which is material at these rates."
